@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RODL bundle deployment metadata 1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "robot": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "deployment": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "drivers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+          },
+          "driver": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "component",
+          "driver"
+        ]
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?:/[A-Za-z][A-Za-z0-9_-]*)*$"
+      }
+    },
+    "controllers": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "names"
+      ]
+    },
+    "ros2_control": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "simulator": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "const": "gazebo"
+        },
+        "model": {
+          "type": "string"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "solver": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "engine",
+        "model",
+        "topics"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "robot",
+    "deployment",
+    "profile",
+    "description",
+    "drivers",
+    "ros2_control"
+  ]
+}

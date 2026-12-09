@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- Work file of the migration: robotiq_2f_85_gripper.urdf.xacro does not declare sim_ignition, which only its macro
+     takes. Same as that file, with sim_ignition:=true and use_fake_hardware:=false. -->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="robotiq_gripper">
+    <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro" />
+    <link name="world" />
+    <xacro:robotiq_gripper name="RobotiqGripperHardwareInterface" prefix="" parent="world" use_fake_hardware="false" sim_ignition="true">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:robotiq_gripper>
+</robot>

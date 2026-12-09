@@ -1,0 +1,8 @@
+# A platform for every robot and deployment of the examples, in one file.
+drivers:
+  gz_bridge: {package: ros_gz_bridge, executable: parameter_bridge}
+  acme_gripper: {package: acme_gripper, executable: driver}
+  acme_camera: {package: acme_camera, executable: driver}
+  realsense2_camera: {package: realsense2_camera, executable: realsense2_camera_node}
+  ur_tools: {package: ur_robot_driver, executable: dashboard_client}     # several nodes in fact: see the contract
+world: world.sdf

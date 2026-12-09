@@ -1,0 +1,23 @@
+{
+  "name": "rodl · ROS 2 Jazzy + Gazebo (GPU NVIDIA)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "args": { "BASE_IMAGE": "ros:jazzy-ros-core-noble", "SIMULATOR": "gazebo" }
+  },
+  "runArgs": ["--gpus=all"],
+  "initializeCommand": ".devcontainer/gazebo/x11-cookie.sh",
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    "source=${localEnv:HOME}/.cache/rodl/x11.xauth,target=/tmp/x11.xauth,type=bind,readonly"
+  ],
+  "containerEnv": { "DISPLAY": "${localEnv:DISPLAY}", "XAUTHORITY": "/tmp/x11.xauth", "NVIDIA_DRIVER_CAPABILITIES": "all", "__NV_PRIME_RENDER_OFFLOAD": "1", "__GLX_VENDOR_LIBRARY_NAME": "nvidia", "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/10_nvidia.json" },
+  "remoteUser": "dev",
+  "postCreateCommand": "test ! -f pyproject.toml || uv pip install --no-deps -e .",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff"],
+      "settings": { "python.defaultInterpreterPath": "/home/dev/.venv/bin/python" }
+    }
+  }
+}

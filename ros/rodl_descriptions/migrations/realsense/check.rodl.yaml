@@ -1,0 +1,45 @@
+# Only to generate what the comparison needs; never part of the description.
+schema: 1
+components:
+  realsense_check_base@1.0.0:
+    description: The empty base_link of test_d435i_camera.urdf.xacro, the parent of the vendor's camera_joint
+    links: {base_link: {}}
+
+assemblies:
+  realsense_check@1.0.0:              # as the vendor's test file: base_link, camera_joint with a zero origin
+    mounts:
+      base: {component: realsense_check_base@1.0.0, prefix: ""}
+      camera: {component: realsense_d435i@1.0.0, prefix: "", attach: {to: base/base_link}}
+  realsense_check_alone@1.0.0:        # for Gazebo: an empty base_link has no inertial (GZ-12)
+    mounts:
+      camera: {component: realsense_d435i@1.0.0, prefix: ""}
+
+instances:
+  realsense_check:
+    version: 1.0.0
+    assembly: realsense_check@1.0.0
+  realsense_check_alone:
+    version: 1.0.0
+    assembly: realsense_check_alone@1.0.0
+
+profiles:
+  realsense_check_real@1.0.0:
+    assembly: realsense_check@^1.0.0
+    drivers:
+      camera: {driver: realsense2_camera@4.59.1/real}
+
+  realsense_check_gazebo@1.0.0:
+    assembly: realsense_check_alone@^1.0.0
+    simulator:
+      engine: gazebo
+      fixed_base: true
+    drivers:
+      camera: {driver: realsense2_camera@4.59.1/gazebo}
+
+deployments:
+  realsense_check_real:
+    instance: realsense_check
+    profile: realsense_check_real@1.0.0
+  realsense_check_gazebo:
+    instance: realsense_check_alone
+    profile: realsense_check_gazebo@1.0.0

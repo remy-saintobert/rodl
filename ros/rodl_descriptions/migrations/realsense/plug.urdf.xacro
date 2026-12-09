@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- Work file of the migration, not a source: calls the vendor macro with add_plug:=true, which
+     test_d435i_camera.urdf.xacro does not declare (view_model.launch.py passes it, xacro ignores it). -->
+<robot name="realsense2_camera" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435i.urdf.xacro"/>
+  <link name="base_link" />
+  <xacro:sensor_d435i parent="base_link" use_nominal_extrinsics="true" add_plug="true">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:sensor_d435i>
+</robot>

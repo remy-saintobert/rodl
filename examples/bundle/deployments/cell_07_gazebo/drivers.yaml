@@ -1,0 +1,32 @@
+schema: 1
+robot:
+  name: 'cell_07'
+  version: '1.0.0'
+deployment: 'cell_07_gazebo'
+profile: 'picking_cell_gazebo@1.0.0'
+description: 'robot.urdf'
+simulator:
+  engine: 'gazebo'
+  model: 'robot.sdf'
+  step: 0.001
+  topics:
+  - 'gripper/touch'
+  - 'scene_camera/depth'
+  - 'wrist_camera/depth'
+drivers:
+  scene_camera:
+    component: 'camera@1.0.0'
+    driver: 'gz_bridge'
+    parameters: 'drivers/scene_camera.yaml'
+  wrist_camera:
+    component: 'camera@1.0.0'
+    driver: 'gz_bridge'
+    parameters: 'drivers/wrist_camera.yaml'
+controllers:
+  file: 'controllers.yaml'
+  names:
+  - 'arm_trajectory'
+  - 'joint_state_broadcaster'
+ros2_control:
+- 'arm'
+- 'gripper'

@@ -1,0 +1,156 @@
+# Real sensors. Driver parameters: the released ROS 2 packages (Jazzy, 2026-11); nothing was run.
+# Values marked * are not checked against a datasheet. Inertials and meshes left out.
+schema: 1
+components:
+  realsense_d435i@1.0.0:
+    description: Depth, colour and IMU in one housing; the driver names its frames itself
+    parameters: {depth_fov: "${radians(87)}", color_fov: "${radians(69)}"}  # *
+    links: {camera_link: {}}
+    frames:                                    # named as the driver publishes them
+      camera_depth_optical_frame: {parent: camera_link, origin: {rpy: ["${-pi/2}", 0, "${-pi/2}"]}}
+      camera_color_optical_frame: {parent: camera_link, origin: {xyz: [0, 0.015, 0], rpy: ["${-pi/2}", 0, "${-pi/2}"]}}  # *
+      camera_imu_frame: {parent: camera_link, origin: {xyz: [-0.01, 0.005, -0.005]}}                           # *
+
+  velodyne_vlp16@1.0.0:
+    description: 3D lidar, two nodes on the real one, one driver name
+    parameters: {near: 0.9, far: 130.0}
+    links: {base: {}}
+    frames: {velodyne: {parent: base, origin: {xyz: [0, 0, 0.0377]}}}
+
+  sick_nanoscan3@1.0.0:
+    description: Safety laser scanner
+    links: {base: {}}
+    frames: {scan: {parent: base}}
+
+  ft_sensor@1.0.0:
+    description: Force sensor with its own node, between a flange and a tool; its fixed joint is what it measures
+    links: {base: {}, tool_side: {}}
+    joints: {measured: {type: fixed, parent: base, child: tool_side, origin: {xyz: [0, 0, 0.03]}}}
+    frames: {tool: {parent: tool_side}}
+
+assemblies:
+  sensor_rig@1.0.0:
+    mounts:
+      table: {component: table@1.0.0}
+      ft: {component: ft_sensor@1.0.0, attach: {to: table/left}}
+      cam_left: {component: realsense_d435i@1.0.0, attach: {to: ft/tool}}
+      cam_right: {component: realsense_d435i@1.0.0, attach: {to: table/right}}
+      lidar: {component: velodyne_vlp16@1.0.0, attach: {to: table/right, origin: {xyz: [0, 0, 0.3]}}}
+      scanner: {component: sick_nanoscan3@1.0.0, attach: {to: table/top}}
+
+drivers:
+  realsense@1.0.0:
+    component: realsense_d435i@^1.0.0
+    parameters: {width: 1280, height: 720, rate: 30, imu_rate: 200}
+    drivers:
+      real:
+        process:
+          name: realsense2_camera
+          parameters:
+            camera_name: camera
+            tf_prefix: ${prefix:}             # no frame_id parameter: the driver builds its frame names
+            serial_no: ""
+            publish_tf: false                    # the URDF publishes these frames
+            depth_module.depth_profile: ${width},${height},${rate}
+            rgb_camera.color_profile: ${width},${height},${rate}
+            enable_gyro: true
+            enable_accel: true
+            json_file_path: ${file:config/d435i_high_density.json}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [depth_image, depth_camera_info, color_image, color_camera_info, imu]
+            expand_gz_topic_names: true
+            bridges:
+              depth_image: {ros_topic_name: "${topic:depth/image}", gz_topic_name: "${topic:depth/image}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              depth_camera_info: {ros_topic_name: "${topic:depth/camera_info}", gz_topic_name: "${topic:depth/camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+              color_image: {ros_topic_name: "${topic:color/image}", gz_topic_name: "${topic:color/image}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              color_camera_info: {ros_topic_name: "${topic:color/camera_info}", gz_topic_name: "${topic:color/camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+              imu: {ros_topic_name: "${topic:imu}", gz_topic_name: "${topic:imu}", ros_type_name: sensor_msgs/msg/Imu, gz_type_name: gz.msgs.IMU, direction: GZ_TO_ROS}
+        gazebo:
+          sensors:
+            depth:
+              type: depth_camera
+              at: camera_depth_optical_frame
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}
+              topic: depth/image
+              sdf: {update_rate: "${rate}", gz_frame_id: "${frame:camera_depth_optical_frame}", camera: {horizontal_fov: "${component.depth_fov}", image: {width: "${width}", height: "${height}"}, clip: {near: 0.28, far: 10}}}
+            color:
+              type: camera
+              at: camera_color_optical_frame
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}
+              topic: color/image
+              sdf: {update_rate: "${rate}", gz_frame_id: "${frame:camera_color_optical_frame}", camera: {horizontal_fov: "${component.color_fov}", image: {width: "${width}", height: "${height}"}, clip: {near: 0.1, far: 100}}}
+            imu: {type: imu, at: camera_imu_frame, topic: imu, sdf: {update_rate: "${imu_rate}"}}
+
+  velodyne@1.0.0:
+    component: velodyne_vlp16@^1.0.0
+    parameters: {rate: 10.0}
+    drivers:
+      real:
+        process:
+          name: velodyne
+          parameters:
+            driver: {device_ip: 192.168.1.201, frame_id: "${frame:velodyne}", model: VLP16, rpm: "${rate * 60}", port: 2368}
+            transform: {calibration: VLP16db.yaml, model: VLP16, min_range: "${component.near}", max_range: "${component.far}", fixed_frame: "", target_frame: ""}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [points_points]
+            expand_gz_topic_names: true
+            bridges:
+              points_points: {ros_topic_name: "${topic:points/points}", gz_topic_name: "${topic:points/points}", ros_type_name: sensor_msgs/msg/PointCloud2, gz_type_name: gz.msgs.PointCloudPacked, direction: GZ_TO_ROS}
+        gazebo:
+          sensors:
+            points:
+              type: gpu_lidar
+              at: velodyne
+              topic: points
+              sdf:
+                update_rate: ${rate}
+                gz_frame_id: ${frame:velodyne}
+                lidar:
+                  scan:
+                    horizontal: {samples: 900, min_angle: "${-pi}", max_angle: "${pi}"}
+                    vertical: {samples: 16, min_angle: "${-radians(15)}", max_angle: "${radians(15)}"}
+                  range: {min: "${component.near}", max: "${component.far}"}
+
+  sick@1.0.0:
+    component: sick_nanoscan3@^1.0.0
+    drivers:
+      real:
+        process:
+          name: sick_safetyscanners2
+          parameters: {frame_id: "${frame:scan}", sensor_ip: 192.168.1.11, host_ip: 192.168.1.9, channel: 0, angle_start: 0.0, angle_end: 0.0}
+
+  acme_ft@1.0.0:
+    component: ft_sensor@^1.0.0
+    drivers:
+      real: {process: {name: acme_ft, parameters: {ip: 192.168.1.1, frame_id: "${frame:tool_side}"}}}
+      real_control:                            # the other kind: read by ros2_control, as ur_description does
+        ros2_control:
+          main:
+            type: sensor
+            plugin: acme_ft/FtHardware
+            sensors: {"${prefix:tcp_fts_sensor}": {state: {force.x: , force.y: , force.z: , torque.x: , torque.y: , torque.z: }}}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [wrench]
+            expand_gz_topic_names: true
+            bridges:
+              wrench: {ros_topic_name: "${topic:wrench}", gz_topic_name: "${topic:wrench}", ros_type_name: geometry_msgs/msg/WrenchStamped, gz_type_name: gz.msgs.Wrench, direction: GZ_TO_ROS}
+        gazebo: {sensors: {wrench: {type: force_torque, joint: measured, topic: wrench, sdf: {update_rate: 500, force_torque: {frame: child, measure_direction: child_to_parent}}}}}
+
+profiles:
+  sensor_rig_real@1.0.0:
+    assembly: sensor_rig@^1.0.0
+    drivers:
+      ft: {driver: acme_ft@1.0.0/real}
+      cam_left: {driver: realsense@1.0.0/real}
+      cam_right: {driver: realsense@1.0.0/real}
+      lidar: {driver: velodyne@1.0.0/real}
+      scanner: {driver: sick@1.0.0/real}

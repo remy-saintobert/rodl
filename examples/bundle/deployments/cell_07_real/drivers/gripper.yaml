@@ -1,0 +1,5 @@
+/**:
+  ros__parameters:
+    port: '/dev/gripper'
+    baudrate: 115200
+    joint: 'gripper_slide'

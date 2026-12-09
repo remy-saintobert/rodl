@@ -1,0 +1,31 @@
+schema: 1
+assemblies:
+  arm_cell@1.0.0:
+    mounts:
+      arm: {component: arm@1.1.0}
+      scene_camera: {component: camera@1.0.0, attach: {to: arm/base_link, origin: {xyz: [0, 0.5, 1.2]}}}
+
+  picking_cell@1.0.0:                         # adds two mounts
+    extends: arm_cell@1.0.0
+    mounts:
+      gripper: {component: gripper@1.0.0, attach: {to: arm/flange}}
+      wrist_camera: {component: camera@1.0.0, attach: {to: arm/flange, origin: {xyz: [0.04, 0, 0.02]}}}
+
+  picking_cell@1.1.0:                         # moves the gripper: the profiles in ^1.0.0 serve it unchanged
+    extends: picking_cell@1.0.0
+    mounts:
+      gripper: {attach: {origin: {xyz: [0, 0, 0.01]}}}
+
+  picking_cell_cam_b@1.0.0:                   # replaces the wrist camera; it keeps its place
+    extends: picking_cell@1.0.0
+    mounts:
+      wrist_camera: {component: camera_b@2.0.0}
+
+  dual_cell@1.0.0:                            # contains two copies; replaces by path in one
+    mounts:
+      table: {component: table@1.0.0}
+      left: {assembly: picking_cell@1.0.0, attach: {to: table/left}}
+      right:
+        assembly: picking_cell@1.0.0
+        attach: {to: table/right}
+        mounts: {wrist_camera: {component: camera_b@2.0.0}}

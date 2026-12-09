@@ -1,0 +1,82 @@
+# urdf_to_rodl: the content of robot 'robotiq_gripper', names unchanged, numbers as written.
+# Not a document: move each part to its component, driver set or profile.
+links:
+  robotiq_85_base_link:
+    inertial: {mass: 6.6320197e-01, origin: {xyz: [0.0, 2.274e-05, 0.03232288]}, inertia: {ixx: 5.1617816e-04, ixy: 2.936e-8, ixz: 0.0, iyy: 5.8802208e-04, iyz: -3.2296e-7, izz: 3.9462776e-04}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/robotiq_base.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/robotiq_base.stl"}}}
+  robotiq_85_left_knuckle_link:
+    inertial: {mass: 1.384773208e-02, origin: {xyz: [0.01213197, 0.0002, -0.00058647]}, inertia: {ixx: 3.5232e-7, ixy: 0.0, ixz: 1.1744e-7, iyy: 2.31944e-6, iyz: 0, izz: 2.23136e-6}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/left_knuckle.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/left_knuckle.stl"}}}
+  robotiq_85_right_knuckle_link:
+    inertial: {mass: 1.384773208e-02, origin: {xyz: [-0.01213197, 0.0002, -0.00058647]}, inertia: {ixx: 3.5232e-7, ixy: 0.0, ixz: -1.1744e-7, iyy: 2.31944e-6, iyz: 0.0, izz: 2.23136e-6}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/right_knuckle.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/right_knuckle.stl"}}}
+  robotiq_85_left_finger_link:
+    inertial: {mass: 4.260376752e-02, origin: {xyz: [0.00346899, -0.00079447, 0.01867121]}, inertia: {ixx: 1.385792000000000e-05, ixy: 0.0, ixz: -2.17264e-06, iyy: 1.183208e-05, iyz: 0.0, izz: 5.19672e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/left_finger.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/left_finger.stl"}}}
+  robotiq_85_right_finger_link:
+    inertial: {mass: 4.260376752000000e-02, origin: {xyz: [-0.00346899, -5.53e-06, 0.01867121]}, inertia: {ixx: 1.385792e-05, ixy: 0.0, ixz: 2.17264e-06, iyy: 1.183208e-05, iyz: 0.0, izz: 5.19672e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/right_finger.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/right_finger.stl"}}}
+  robotiq_85_left_inner_knuckle_link:
+    inertial: {mass: 2.969376448e-02, origin: {xyz: [0.01897699, 0.00015001, 0.02247101]}, inertia: {ixx: 9.57136e-06, ixy: 0.0, ixz: -3.93424e-06, iyy: 8.69056e-06, iyz: 0.0, izz: 8.19144e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/left_inner_knuckle.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/left_inner_knuckle.stl"}}}
+  robotiq_85_right_inner_knuckle_link:
+    inertial: {mass: 2.969376448e-02, origin: {xyz: [-0.01926824, 5.001e-05, 0.02222178]}, inertia: {ixx: 9.42456e-06, ixy: 0.0, ixz: 3.9636e-06, iyy: 8.69056e-06, iyz: 0.0, izz: 8.33824e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/right_inner_knuckle.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/right_inner_knuckle.stl"}}}
+  robotiq_85_left_finger_tip_link:
+    inertial: {mass: 4.268588744e-02, origin: {xyz: [-0.01456706, -0.0008, 0.01649701]}, inertia: {ixx: 1.048152e-05, ixy: 0.0, ixz: 3.5232e-6, iyy: 1.197888e-05, iyz: 0.0, izz: 4.22784e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/left_finger_tip.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/left_finger_tip.stl"}}}
+  robotiq_85_right_finger_tip_link:
+    inertial: {mass: 4.268588744e-02, origin: {xyz: [0.01456706, 5e-05, 0.01649701]}, inertia: {ixx: 1.048152e-05, ixy: 0.0, ixz: -3.5232e-06, iyy: 1.197888e-05, iyz: 0.0, izz: 4.22784e-06}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/right_finger_tip.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/right_finger_tip.stl"}}}
+joints:
+  robotiq_85_left_knuckle_joint: {type: revolute, parent: robotiq_85_base_link, child: robotiq_85_left_knuckle_link, origin: {xyz: [0.03060114, 0.0, 0.05490452]}, axis: [0, -1, 0], limit: {lower: 0.0, upper: 0.8, effort: 50, velocity: 0.5}}
+  robotiq_85_right_knuckle_joint: {type: revolute, parent: robotiq_85_base_link, child: robotiq_85_right_knuckle_link, origin: {xyz: [-0.03060114, 0.0, 0.05490452]}, axis: [0, -1, 0], limit: {lower: -0.8, upper: 0.0, effort: 50, velocity: 0.5}, mimic: {joint: robotiq_85_left_knuckle_joint, multiplier: -1}}
+  robotiq_85_left_finger_joint: {type: fixed, parent: robotiq_85_left_knuckle_link, child: robotiq_85_left_finger_link, origin: {xyz: [0.03152616, 0.0, -0.00376347]}}
+  robotiq_85_right_finger_joint: {type: fixed, parent: robotiq_85_right_knuckle_link, child: robotiq_85_right_finger_link, origin: {xyz: [-0.03152616, 0.0, -0.00376347]}}
+  robotiq_85_left_inner_knuckle_joint: {type: continuous, parent: robotiq_85_base_link, child: robotiq_85_left_inner_knuckle_link, origin: {xyz: [0.0127, 0.0, 0.06142]}, axis: [0, -1, 0], mimic: {joint: robotiq_85_left_knuckle_joint}}
+  robotiq_85_right_inner_knuckle_joint: {type: continuous, parent: robotiq_85_base_link, child: robotiq_85_right_inner_knuckle_link, origin: {xyz: [-0.0127, 0.0, 0.06142]}, axis: [0, -1, 0], mimic: {joint: robotiq_85_left_knuckle_joint, multiplier: -1}}
+  robotiq_85_left_finger_tip_joint: {type: continuous, parent: robotiq_85_left_finger_link, child: robotiq_85_left_finger_tip_link, origin: {xyz: [0.00563134, 0.0, 0.04718515]}, axis: [0, -1, 0], mimic: {joint: robotiq_85_left_knuckle_joint, multiplier: -1}}
+  robotiq_85_right_finger_tip_joint: {type: continuous, parent: robotiq_85_right_finger_link, child: robotiq_85_right_finger_tip_link, origin: {xyz: [-0.00563134, 0.0, 0.04718515]}, axis: [0, -1, 0], mimic: {joint: robotiq_85_left_knuckle_joint}}
+actuators:
+  robotiq_85_left_knuckle_motor: {joint: robotiq_85_left_knuckle_joint, command: [position], state: [position, velocity]}
+ros2_control:
+  RobotiqGripperHardwareInterface:
+    plugin: ign_ros2_control/IgnitionSystem
+    joints: [robotiq_85_left_knuckle_joint]
+initial: {robotiq_85_left_knuckle_joint: 0.7929}
+# Not represented:
+#   - link world and its joint robotiq_85_base_joint: the pose of the robot is that of its mount
+#   - <surface> in a collision of link robotiq_85_left_finger_tip_link
+#   - <surface> in a collision of link robotiq_85_right_finger_tip_link
+#   - joint robotiq_85_right_knuckle_joint of <ros2_control> 'RobotiqGripperHardwareInterface': a mimic joint, no actuator
+#   - joint robotiq_85_left_inner_knuckle_joint of <ros2_control> 'RobotiqGripperHardwareInterface': a mimic joint, no actuator
+#   - joint robotiq_85_right_inner_knuckle_joint of <ros2_control> 'RobotiqGripperHardwareInterface': a mimic joint, no actuator
+#   - joint robotiq_85_left_finger_tip_joint of <ros2_control> 'RobotiqGripperHardwareInterface': a mimic joint, no actuator
+#   - joint robotiq_85_right_finger_tip_joint of <ros2_control> 'RobotiqGripperHardwareInterface': a mimic joint, no actuator

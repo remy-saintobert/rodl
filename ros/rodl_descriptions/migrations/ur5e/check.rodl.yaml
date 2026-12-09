@@ -1,0 +1,96 @@
+# Only to generate what the comparison needs; never part of the description.
+schema: 1
+assemblies:
+  ur5e_check@1.0.0:
+    mounts:
+      ur5e: {component: ur5e@1.0.0, prefix: ""}
+
+instances:
+  ur5e_check:
+    version: 1.0.0
+    assembly: ur5e_check@1.0.0
+
+profiles:
+  ur5e_check_real@1.0.0:
+    assembly: ur5e_check@^1.0.0
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {controller: ur_robot_driver@3.10.0/joint_state_broadcaster, mount: ur5e}
+      io_and_status_controller: {controller: ur_robot_driver@3.10.0/io_and_status_controller, mount: ur5e}
+      speed_scaling_state_broadcaster: {controller: ur_robot_driver@3.10.0/speed_scaling_state_broadcaster, mount: ur5e}
+      force_torque_sensor_broadcaster: {controller: ur_robot_driver@3.10.0/force_torque_sensor_broadcaster, mount: ur5e}
+      joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/joint_trajectory_controller, mount: ur5e}
+      scaled_joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/scaled_joint_trajectory_controller, mount: ur5e}
+      passthrough_trajectory_controller: {controller: ur_robot_driver@3.10.0/passthrough_trajectory_controller, mount: ur5e}
+      forward_velocity_controller: {controller: ur_robot_driver@3.10.0/forward_velocity_controller, mount: ur5e}
+      forward_effort_controller: {controller: ur_robot_driver@3.10.0/forward_effort_controller, mount: ur5e}
+      forward_position_controller: {controller: ur_robot_driver@3.10.0/forward_position_controller, mount: ur5e}
+      force_mode_controller: {controller: ur_robot_driver@3.10.0/force_mode_controller, mount: ur5e}
+      friction_model_controller: {controller: ur_robot_driver@3.10.0/friction_model_controller, mount: ur5e}
+      freedrive_mode_controller: {controller: ur_robot_driver@3.10.0/freedrive_mode_controller, mount: ur5e}
+      tcp_pose_broadcaster: {controller: ur_robot_driver@3.10.0/tcp_pose_broadcaster, mount: ur5e}
+      ur_configuration_controller: {controller: ur_robot_driver@3.10.0/ur_configuration_controller, mount: ur5e}
+      tool_contact_controller: {controller: ur_robot_driver@3.10.0/tool_contact_controller, mount: ur5e}
+      gravity_update_controller: {controller: ur_robot_driver@3.10.0/gravity_update_controller, mount: ur5e}
+      twist_controller: {controller: ur_robot_driver@3.10.0/twist_controller, mount: ur5e}
+    drivers:
+      ur5e: {driver: ur_robot_driver@3.10.0/real}
+    initial: {ur5e: {shoulder_pan_joint: 0.0, shoulder_lift_joint: -1.57, elbow_joint: 0.0, wrist_1_joint: -1.57, wrist_2_joint: 0.0, wrist_3_joint: 0.0}}
+
+  ur5e_check_mock@1.0.0:
+    assembly: ur5e_check@^1.0.0
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {controller: ur_robot_driver@3.10.0/joint_state_broadcaster, mount: ur5e}
+      io_and_status_controller: {controller: ur_robot_driver@3.10.0/io_and_status_controller, mount: ur5e}
+      speed_scaling_state_broadcaster: {controller: ur_robot_driver@3.10.0/speed_scaling_state_broadcaster, mount: ur5e}
+      force_torque_sensor_broadcaster: {controller: ur_robot_driver@3.10.0/force_torque_sensor_broadcaster, mount: ur5e}
+      joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/joint_trajectory_controller, mount: ur5e}
+      scaled_joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/scaled_joint_trajectory_controller, mount: ur5e}
+      passthrough_trajectory_controller: {controller: ur_robot_driver@3.10.0/passthrough_trajectory_controller, mount: ur5e}
+      forward_velocity_controller: {controller: ur_robot_driver@3.10.0/forward_velocity_controller, mount: ur5e}
+      forward_effort_controller: {controller: ur_robot_driver@3.10.0/forward_effort_controller, mount: ur5e}
+      forward_position_controller: {controller: ur_robot_driver@3.10.0/forward_position_controller, mount: ur5e}
+      force_mode_controller: {controller: ur_robot_driver@3.10.0/force_mode_controller, mount: ur5e}
+      friction_model_controller: {controller: ur_robot_driver@3.10.0/friction_model_controller, mount: ur5e}
+      freedrive_mode_controller: {controller: ur_robot_driver@3.10.0/freedrive_mode_controller, mount: ur5e}
+      tcp_pose_broadcaster: {controller: ur_robot_driver@3.10.0/tcp_pose_broadcaster, mount: ur5e}
+      ur_configuration_controller: {controller: ur_robot_driver@3.10.0/ur_configuration_controller, mount: ur5e}
+      tool_contact_controller: {controller: ur_robot_driver@3.10.0/tool_contact_controller, mount: ur5e}
+      gravity_update_controller: {controller: ur_robot_driver@3.10.0/gravity_update_controller, mount: ur5e}
+      twist_controller: {controller: ur_robot_driver@3.10.0/twist_controller, mount: ur5e}
+    drivers:
+      ur5e: {driver: ur_robot_driver@3.10.0/mock}
+    initial: {ur5e: {shoulder_pan_joint: 0.0, shoulder_lift_joint: -1.57, elbow_joint: 0.0, wrist_1_joint: -1.57, wrist_2_joint: 0.0, wrist_3_joint: 0.0}}
+
+  ur5e_check_gazebo@1.0.0:
+    assembly: ur5e_check@^1.0.0
+    simulator:
+      engine: gazebo
+      fixed_base: true
+      plugins:
+        ros2_control:
+          filename: gz_ros2_control-system
+          class: gz_ros2_control::GazeboSimROS2ControlPlugin
+          parameters: {parameters: "${generated:controllers}"}
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {controller: ur_simulation_gz@2.6.0/joint_state_broadcaster, mount: ur5e}
+      joint_trajectory_controller: {controller: ur_simulation_gz@2.6.0/joint_trajectory_controller, mount: ur5e}
+      scaled_joint_trajectory_controller: {controller: ur_simulation_gz@2.6.0/scaled_joint_trajectory_controller, mount: ur5e}
+      forward_velocity_controller: {controller: ur_simulation_gz@2.6.0/forward_velocity_controller, mount: ur5e}
+      forward_position_controller: {controller: ur_simulation_gz@2.6.0/forward_position_controller, mount: ur5e}
+    drivers:
+      ur5e: {driver: ur_simulation_gz@2.6.0/gazebo}
+    initial: {ur5e: {shoulder_pan_joint: 0.0, shoulder_lift_joint: -1.57, elbow_joint: 0.0, wrist_1_joint: -1.57, wrist_2_joint: 0.0, wrist_3_joint: 0.0}}
+
+deployments:
+  ur5e_check_real:
+    instance: ur5e_check
+    profile: ur5e_check_real@1.0.0
+  ur5e_check_mock:
+    instance: ur5e_check
+    profile: ur5e_check_mock@1.0.0
+  ur5e_check_gazebo:
+    instance: ur5e_check
+    profile: ur5e_check_gazebo@1.0.0

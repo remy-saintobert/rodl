@@ -1,0 +1,73 @@
+# How the cells run. The assemblies know nothing of this file.
+schema: 1
+profiles:
+  arm_cell_real@1.0.0:
+    assembly: arm_cell@^1.0.0
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {type: joint_state_broadcaster/JointStateBroadcaster}
+      arm_trajectory: {controller: acme_arm@1.0.0/trajectory, mount: arm}
+    drivers:
+      arm: {driver: acme_arm@1.0.0/real, ros2_control: {main: {parameters: {rate: 250}}}}   # for every unit
+      scene_camera: {driver: acme_camera@1.0.0/real}
+
+  arm_cell_gazebo@1.0.0:
+    assembly: arm_cell@^1.0.0
+    simulator:
+      engine: gazebo
+      fixed_base: true
+      step: 0.001                       # at most; any solver will do
+      plugins:
+        ros2_control:
+          filename: gz_ros2_control-system
+          class: gz_ros2_control::GazeboSimROS2ControlPlugin
+          parameters: {parameters: "${generated:controllers}"}
+    initial: {arm: {elbow: 0.5}}
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {type: joint_state_broadcaster/JointStateBroadcaster}
+      arm_trajectory: {controller: acme_arm@1.0.0/trajectory, mount: arm}   # the driver is of another set
+    drivers:
+      arm: {driver: arm_gazebo@1.0.0/gazebo}
+      scene_camera: {driver: acme_camera@1.0.0/gazebo}
+
+  picking_cell_real@1.0.0:
+    extends: arm_cell_real@1.0.0
+    assembly: picking_cell@^1.0.0              # extends arm_cell: the same mounts, and two more
+    drivers:
+      gripper: {driver: acme_gripper@1.0.0/real}
+      wrist_camera: {driver: acme_camera@1.0.0/real}
+
+  picking_cell_desk@1.0.0:
+    description: Real wrist camera, nothing else real
+    assembly: picking_cell@^1.0.0
+    drivers:
+      arm: {driver: acme_arm@1.0.0/mock}
+      scene_camera: {driver: none}
+      gripper: {driver: acme_gripper@1.0.0/mock}
+      wrist_camera: {driver: acme_camera@1.0.0/real}
+
+  picking_cell_gazebo@1.0.0:
+    extends: arm_cell_gazebo@1.0.0
+    assembly: picking_cell@^1.0.0
+    drivers:
+      gripper: {driver: acme_gripper@1.0.0/gazebo}
+      wrist_camera: {driver: acme_camera@1.0.0/gazebo}
+
+  picking_cell_cam_b_real@1.0.0:
+    extends: picking_cell_real@1.0.0
+    assembly: picking_cell_cam_b@^1.0.0        # another wrist camera: the inherited choice does not fit it
+    drivers:
+      wrist_camera: {driver: acme_camera_b@1.0.0/real}
+
+  dual_cell_real@1.0.0:
+    assembly: dual_cell@^1.0.0
+    drivers:
+      left/arm: {driver: acme_arm@1.0.0/real}
+      left/gripper: {driver: acme_gripper@1.0.0/real}
+      left/wrist_camera: {driver: acme_camera@1.0.0/real}
+      left/scene_camera: {driver: acme_camera@1.0.0/real}
+      right/arm: {driver: acme_arm@1.0.0/real}
+      right/gripper: {driver: acme_gripper@1.0.0/real}
+      right/wrist_camera: {driver: acme_camera_b@1.0.0/real}
+      right/scene_camera: {driver: none}      # wanted: no warning; the table has no driver at all

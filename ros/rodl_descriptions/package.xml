@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rodl_descriptions</name>
+  <version>0.1.0</version>
+  <description>RODL descriptions of standard robots, grippers and cameras, migrated from their vendor packages</description>
+  <maintainer email="none@example.com">none</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- The vendor packages whose meshes the descriptions name by package:// (FMT-28). -->
+  <exec_depend>ur_description</exec_depend>
+  <exec_depend>robotiq_description</exec_depend>
+  <exec_depend>realsense2_description</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

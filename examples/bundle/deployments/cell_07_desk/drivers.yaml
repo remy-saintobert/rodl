@@ -1,0 +1,15 @@
+schema: 1
+robot:
+  name: 'cell_07'
+  version: '1.0.0'
+deployment: 'cell_07_desk'
+profile: 'picking_cell_desk@1.0.0'
+description: 'robot.urdf'
+drivers:
+  wrist_camera:
+    component: 'camera@1.0.0'
+    driver: 'acme_camera'
+    parameters: 'drivers/wrist_camera.yaml'
+ros2_control:
+- 'arm'
+- 'gripper'

@@ -1,0 +1,14 @@
+# urdf_to_rodl: the content of robot 'realsense2_camera', names unchanged, numbers as written.
+# Not a document: move each part to its component, driver set or profile.
+root: camera_bottom_screw_frame
+links:
+  camera_link:
+    inertial: {mass: 0.072, inertia: {ixx: 0.003881243, ixy: 0.0, ixz: 0.0, iyy: 0.000498940, iyz: 0.0, izz: 0.003879257}}
+    visuals:
+      visual: {origin: {xyz: [0.0043, -0.0175, 0], rpy: [1.5707963267948966, 0, 1.5707963267948966]}, geometry: {mesh: {file: "package://realsense2_description/meshes/d435.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, -0.0175, 0]}, geometry: {box: {size: [0.02505, 0.09, 0.025]}}}
+frames:
+  camera_bottom_screw_frame: {parent: camera_link, origin: {xyz: [-0.010600000000000002, -0.0175, -0.0125]}}
+# Not represented:
+#   - links and joints above camera_bottom_screw_frame: base_link

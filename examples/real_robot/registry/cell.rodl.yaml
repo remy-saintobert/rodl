@@ -1,0 +1,135 @@
+# UR5e, Robotiq 2F-85 and a RealSense D435i on the wrist; the same arm and camera with a suction cup.
+schema: 1
+components:
+  suction_cup@1.0.0:
+    description: A suction cup on a straight shaft
+    links:
+      shaft:
+        inertial: {mass: 0.2, origin: {xyz: [0, 0, 0.05]}, inertia: {ixx: 0.00017, ixy: 0, ixz: 0, iyy: 0.00017, iyz: 0, izz: 0.00001}}
+        visuals:
+          shaft: {origin: {xyz: [0, 0, 0.05]}, geometry: {cylinder: {radius: 0.01, length: 0.1}}}
+    frames:
+      tcp: {parent: shaft, origin: {xyz: [0, 0, 0.1]}}
+
+assemblies:
+  ur5e_base@1.0.0:
+    description: The arm and its wrist camera, whatever the tool
+    mounts:
+      arm: {component: ur5e@1.0.0}
+      wrist_camera:
+        component: realsense_d435i@1.0.0
+        prefix: wrist_                             # wrist_camera_depth_optical_frame, as the URDF publishes it
+        attach: {to: arm/tool0, origin: {xyz: [0, -0.07, 0.02], rpy: [0, "${-pi/2}", "${pi/2}"]}}
+
+  ur5e_cell@1.0.0:
+    extends: ur5e_base@1.0.0
+    mounts:
+      coupler: {component: ur_to_robotiq_adapter@1.0.0, prefix: gripper_, attach: {to: arm/tool0}}
+      gripper: {component: robotiq_2f_85@1.0.0, attach: {to: coupler/gripper_mount_link}}
+
+  ur5e_suction_cell@1.0.0:
+    extends: ur5e_base@1.0.0
+    mounts:
+      suction_cup: {component: suction_cup@1.0.0, attach: {to: arm/tool0}}
+
+drivers:
+  cell_robotiq_controllers@1.0.0:
+    component: robotiq_2f_85@^1.0.0
+    controllers:
+      gripper:
+        type: parallel_gripper_action_controller/GripperActionController
+        parameters:
+          joint: ${joint:robotiq_85_left_knuckle_joint}
+          state_interfaces: [position, velocity]
+          allow_stalling: true
+          stall_timeout: 0.05
+          goal_tolerance: 0.02
+      gripper_real:                               # the real hardware has two interfaces the joint has not
+        type: parallel_gripper_action_controller/GripperActionController
+        parameters:
+          joint: ${joint:robotiq_85_left_knuckle_joint}
+          max_effort_interface: ${joint:robotiq_85_left_knuckle_joint}/effort
+          max_effort: 50.0
+          max_velocity_interface: ${joint:robotiq_85_left_knuckle_joint}/velocity
+          max_velocity: 0.5
+          state_interfaces: [position, velocity]
+          allow_stalling: true
+          stall_timeout: 0.05
+          goal_tolerance: 0.02
+      activation: {type: robotiq_controllers/RobotiqActivationController, parameters: {default: true}}
+
+profiles:
+  ur5e_cell_base@1.0.0:
+    description: What every way to run this cell shares
+    assembly: ur5e_cell@^1.0.0
+    initial: {arm: {shoulder_lift_joint: -1.57, wrist_1_joint: -1.57}}
+    controller_manager: {update_rate: 500}
+    controllers:
+      joint_state_broadcaster: {type: joint_state_broadcaster/JointStateBroadcaster}
+
+  ur5e_cell_real@1.0.0:
+    extends: ur5e_cell_base@1.0.0
+    assembly: ur5e_cell@^1.0.0
+    drivers:
+      arm: {driver: ur_robot_driver@3.10.0/real}
+      gripper: {driver: robotiq_description@0.0.1/real}
+      wrist_camera:
+        driver: realsense2_camera@4.59.1/real
+        process: {parameters: {enable_gyro: true, enable_accel: true}}
+    controllers:
+      scaled_joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/scaled_joint_trajectory_controller, mount: arm}
+      speed_scaling_state_broadcaster: {controller: ur_robot_driver@3.10.0/speed_scaling_state_broadcaster, mount: arm}
+      force_torque_sensor_broadcaster: {controller: ur_robot_driver@3.10.0/force_torque_sensor_broadcaster, mount: arm}
+      tcp_pose_broadcaster: {controller: ur_robot_driver@3.10.0/tcp_pose_broadcaster, mount: arm}
+      robotiq_gripper_controller: {controller: cell_robotiq_controllers@1.0.0/gripper_real, mount: gripper}
+      robotiq_activation_controller: {controller: cell_robotiq_controllers@1.0.0/activation, mount: gripper}
+
+  ur5e_cell_mock@1.0.0:
+    extends: ur5e_cell_base@1.0.0
+    assembly: ur5e_cell@^1.0.0
+    drivers:
+      arm: {driver: ur_robot_driver@3.10.0/mock}
+      gripper: {driver: robotiq_description@0.0.1/mock}
+      wrist_camera: {driver: none}
+    controllers:
+      joint_trajectory_controller: {controller: ur_robot_driver@3.10.0/joint_trajectory_controller, mount: arm}
+      robotiq_gripper_controller: {controller: cell_robotiq_controllers@1.0.0/gripper, mount: gripper}
+
+  ur5e_cell_gazebo@1.0.0:
+    extends: ur5e_cell_base@1.0.0
+    assembly: ur5e_cell@^1.0.0
+    simulator:
+      engine: gazebo
+      fixed_base: true
+      step: 0.001                      # at most
+      solver: bullet-featherstone      # required: the gripper has mimic joints: dartsim leaves them free
+      plugins:
+        ros2_control:
+          filename: gz_ros2_control-system
+          class: gz_ros2_control::GazeboSimROS2ControlPlugin
+          parameters: {parameters: "${generated:controllers}"}
+    drivers:
+      arm: {driver: ur_simulation_gz@2.6.0/gazebo}
+      gripper: {driver: robotiq_description@0.0.1/gazebo}
+      wrist_camera: {driver: realsense2_camera@4.59.1/gazebo}
+    controllers:
+      joint_trajectory_controller: {controller: ur_simulation_gz@2.6.0/joint_trajectory_controller, mount: arm}
+      robotiq_gripper_controller: {controller: cell_robotiq_controllers@1.0.0/gripper, mount: gripper}
+
+instances:
+  ur5e_03:
+    version: 1.0.0
+    assembly: ur5e_cell@1.0.0
+    mounts:
+      arm: {parameters: {kinematics_hash: calib_5521}, joints: {shoulder_pan_joint: {origin: {xyz: [0, 0, 0.16243]}}}}        # factory calibration (one value shown)
+      wrist_camera: {attach: {origin: {xyz: [0.0008, -0.0712, 0.0204]}}}             # hand-eye calibration
+
+deployments:
+  ur5e_03_real:
+    instance: ur5e_03
+    profile: ur5e_cell_real@1.0.0
+    drivers:
+      arm: {parameters: {robot_ip: 10.0.3.11}}
+      wrist_camera: {parameters: {serial_no: "_934222071234"}}
+  ur5e_03_mock: {instance: ur5e_03, profile: ur5e_cell_mock@1.0.0}
+  ur5e_03_gazebo: {instance: ur5e_03, profile: ur5e_cell_gazebo@1.0.0}

@@ -1,0 +1,88 @@
+# urdf_to_rodl: the content of robot 'ur', names unchanged, numbers as written.
+# Not a document: move each part to its component, driver set or profile.
+links:
+  world: {}
+  ground_plane:
+    visuals:
+      visual: {geometry: {box: {size: [5, 5, 0]}}, material: {color: [1, 1, 1, 0.5]}}
+    collisions:
+      collision: {geometry: {box: {size: [5, 5, 0]}}}
+  base_link: {}
+  base_link_inertia:
+    inertial: {mass: 4.0, inertia: {ixx: 0.00443333156, ixy: 0.0, ixz: 0.0, iyy: 0.00443333156, iyz: 0.0, izz: 0.0072}}
+    visuals:
+      visual: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/base.dae"}}}
+    collisions:
+      collision: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/base.stl"}}}
+  shoulder_link:
+    inertial: {mass: 3.761, origin: {xyz: [0.0, -0.00193, -0.02561], rpy: [1.570796326794897, 0, 0]}, inertia: {ixx: 0.0070021, ixy: 7.3e-07, ixz: -1.053e-05, iyy: 0.00648091, iyz: 0.00049994, izz: 0.00657286}}
+    visuals:
+      visual: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/shoulder.dae"}}}
+    collisions:
+      collision: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/shoulder.stl"}}}
+  upper_arm_link:
+    inertial: {mass: 8.058, origin: {xyz: [-0.2125, 0.0, 0.11336]}, inertia: {ixx: 0.01505885, ixy: -5.4e-05, ixz: 5.63e-06, iyy: 0.33388086, iyz: -1.81e-06, izz: 0.33247207}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, 0.138], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/upperarm.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, 0.138], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/upperarm.stl"}}}
+  forearm_link:
+    inertial: {mass: 2.846, origin: {xyz: [-0.2422, 0.0, 0.0265]}, inertia: {ixx: 0.00399632, ixy: -1.365e-05, ixz: 0.00137272, iyy: 0.07879254, iyz: -6.6e-06, izz: 0.0784851}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, 0.007], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/forearm.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, 0.007], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/forearm.stl"}}}
+  wrist_1_link:
+    inertial: {mass: 1.37, origin: {xyz: [0.0, -0.01634, -0.0018], rpy: [1.570796326794897, 0, 0]}, inertia: {ixx: 0.00165491, ixy: -2.82e-06, ixz: -4.38e-06, iyy: 0.00135962, iyz: 0.00010157, izz: 0.00126279}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, -0.127], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist1.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, -0.127], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist1.stl"}}}
+  wrist_2_link:
+    inertial: {mass: 1.3, origin: {xyz: [0.0, 0.01634, -0.0018], rpy: [-1.570796326794897, 0, 0]}, inertia: {ixx: 0.00135617, ixy: -2.74e-06, ixz: 4.44e-06, iyy: 0.00127827, iyz: -5.048e-05, izz: 0.00096614}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, -0.0997]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist2.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, -0.0997]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist2.stl"}}}
+  wrist_3_link:
+    inertial: {mass: 0.365, origin: {xyz: [0.0, 0.0, -0.001159]}, inertia: {ixx: 0.00018694, ixy: 6e-08, ixz: -1.7e-07, iyy: 0.00018908, iyz: -9.2e-07, izz: 0.00025756}}
+    visuals:
+      visual: {origin: {xyz: [0, -0.0005, -0.0989], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist3.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, -0.0005, -0.0989], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist3.stl"}}}
+frames:
+  ft_frame: {parent: wrist_3_link, origin: {rpy: [3.141592653589793, 0, 0]}}
+  base: {parent: base_link, origin: {rpy: [0, 0, 3.141592653589793]}}
+  flange: {parent: wrist_3_link, origin: {rpy: [0, -1.5707963267948966, -1.5707963267948966]}}
+  tool0: {parent: flange, origin: {rpy: [1.5707963267948966, 0, 1.5707963267948966]}}
+joints:
+  ground_plane_joint: {type: fixed, parent: world, child: ground_plane, origin: {xyz: [0, 0, -0.01]}}
+  base_joint: {type: fixed, parent: world, child: base_link}
+  base_link-base_link_inertia: {type: fixed, parent: base_link, child: base_link_inertia, origin: {rpy: [0, 0, 3.141592653589793]}}
+  shoulder_pan_joint: {type: revolute, parent: base_link_inertia, child: shoulder_link, origin: {xyz: [0, 0, 0.1625]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  shoulder_lift_joint: {type: revolute, parent: shoulder_link, child: upper_arm_link, origin: {rpy: [1.570796327, 0, 0]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  elbow_joint: {type: revolute, parent: upper_arm_link, child: forearm_link, origin: {xyz: [-0.425, 0, 0]}, axis: [0, 0, 1], limit: {lower: -3.141592653589793, upper: 3.141592653589793, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_1_joint: {type: revolute, parent: forearm_link, child: wrist_1_link, origin: {xyz: [-0.3922, 0, 0.1333]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_2_joint: {type: revolute, parent: wrist_1_link, child: wrist_2_link, origin: {xyz: [0, -0.0997, -2.044881182297852e-11], rpy: [1.570796327, 0, 0]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_3_joint: {type: revolute, parent: wrist_2_link, child: wrist_3_link, origin: {xyz: [0, 0.0996, -2.042830148012698e-11], rpy: [1.570796326589793, 3.141592653589793, 3.141592653589793]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+actuators:
+  shoulder_pan_motor: {joint: shoulder_pan_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  shoulder_lift_motor: {joint: shoulder_lift_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  elbow_motor: {joint: elbow_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_1_motor: {joint: wrist_1_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_2_motor: {joint: wrist_2_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_3_motor: {joint: wrist_3_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+ros2_control:
+  ur:
+    plugin: gz_ros2_control/GazeboSimSystem
+    joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+initial: {shoulder_pan_joint: 0.0, shoulder_lift_joint: -1.57, elbow_joint: 0.0, wrist_1_joint: -1.57, wrist_2_joint: 0.0, wrist_3_joint: 0.0}
+# Not represented:
+#   - <gazebo reference="world">
+#   - <gazebo>
+#   - safety_controller of joint shoulder_pan_joint
+#   - safety_controller of joint shoulder_lift_joint
+#   - safety_controller of joint elbow_joint
+#   - safety_controller of joint wrist_1_joint
+#   - safety_controller of joint wrist_2_joint
+#   - safety_controller of joint wrist_3_joint

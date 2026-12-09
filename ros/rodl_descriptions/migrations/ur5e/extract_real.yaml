@@ -1,0 +1,100 @@
+# urdf_to_rodl: the content of robot 'ur5e', names unchanged, numbers as written.
+# Not a document: move each part to its component, driver set or profile.
+root: base_link
+links:
+  base_link_inertia:
+    inertial: {mass: 4.0, inertia: {ixx: 0.00443333156, ixy: 0.0, ixz: 0.0, iyy: 0.00443333156, iyz: 0.0, izz: 0.0072}}
+    visuals:
+      visual: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/base.dae"}}}
+    collisions:
+      collision: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/base.stl"}}}
+  shoulder_link:
+    inertial: {mass: 3.761, origin: {xyz: [0.0, -0.00193, -0.02561], rpy: [1.570796326794897, 0, 0]}, inertia: {ixx: 0.0070021, ixy: 7.3e-07, ixz: -1.053e-05, iyy: 0.00648091, iyz: 0.00049994, izz: 0.00657286}}
+    visuals:
+      visual: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/shoulder.dae"}}}
+    collisions:
+      collision: {origin: {rpy: [0, 0, 3.141592653589793]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/shoulder.stl"}}}
+  upper_arm_link:
+    inertial: {mass: 8.058, origin: {xyz: [-0.2125, 0.0, 0.11336]}, inertia: {ixx: 0.01505885, ixy: -5.4e-05, ixz: 5.63e-06, iyy: 0.33388086, iyz: -1.81e-06, izz: 0.33247207}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, 0.138], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/upperarm.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, 0.138], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/upperarm.stl"}}}
+  forearm_link:
+    inertial: {mass: 2.846, origin: {xyz: [-0.2422, 0.0, 0.0265]}, inertia: {ixx: 0.00399632, ixy: -1.365e-05, ixz: 0.00137272, iyy: 0.07879254, iyz: -6.6e-06, izz: 0.0784851}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, 0.007], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/forearm.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, 0.007], rpy: [1.5707963267948966, 0, -1.5707963267948966]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/forearm.stl"}}}
+  wrist_1_link:
+    inertial: {mass: 1.37, origin: {xyz: [0.0, -0.01634, -0.0018], rpy: [1.570796326794897, 0, 0]}, inertia: {ixx: 0.00165491, ixy: -2.82e-06, ixz: -4.38e-06, iyy: 0.00135962, iyz: 0.00010157, izz: 0.00126279}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, -0.127], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist1.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, -0.127], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist1.stl"}}}
+  wrist_2_link:
+    inertial: {mass: 1.3, origin: {xyz: [0.0, 0.01634, -0.0018], rpy: [-1.570796326794897, 0, 0]}, inertia: {ixx: 0.00135617, ixy: -2.74e-06, ixz: 4.44e-06, iyy: 0.00127827, iyz: -5.048e-05, izz: 0.00096614}}
+    visuals:
+      visual: {origin: {xyz: [0, 0, -0.0997]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist2.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, 0, -0.0997]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist2.stl"}}}
+  wrist_3_link:
+    inertial: {mass: 0.365, origin: {xyz: [0.0, 0.0, -0.001159]}, inertia: {ixx: 0.00018694, ixy: 6e-08, ixz: -1.7e-07, iyy: 0.00018908, iyz: -9.2e-07, izz: 0.00025756}}
+    visuals:
+      visual: {origin: {xyz: [0, -0.0005, -0.0989], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/visual/wrist3.dae"}}}
+    collisions:
+      collision: {origin: {xyz: [0, -0.0005, -0.0989], rpy: [1.5707963267948966, 0, 0]}, geometry: {mesh: {file: "package://ur_description/meshes/ur5e/collision/wrist3.stl"}}}
+frames:
+  base_link: {parent: base_link_inertia, origin: {rpy: [0, 0, -3.141592653589793]}}
+  ft_frame: {parent: wrist_3_link, origin: {rpy: [3.141592653589793, 0, 0]}}
+  base: {parent: base_link, origin: {rpy: [0, 0, 3.141592653589793]}}
+  flange: {parent: wrist_3_link, origin: {rpy: [0, -1.5707963267948966, -1.5707963267948966]}}
+  tool0: {parent: flange, origin: {rpy: [1.5707963267948966, 0, 1.5707963267948966]}}
+joints:
+  shoulder_pan_joint: {type: revolute, parent: base_link_inertia, child: shoulder_link, origin: {xyz: [0, 0, 0.1625]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  shoulder_lift_joint: {type: revolute, parent: shoulder_link, child: upper_arm_link, origin: {rpy: [1.570796327, 0, 0]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  elbow_joint: {type: revolute, parent: upper_arm_link, child: forearm_link, origin: {xyz: [-0.425, 0, 0]}, axis: [0, 0, 1], limit: {lower: -3.141592653589793, upper: 3.141592653589793, effort: 150.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_1_joint: {type: revolute, parent: forearm_link, child: wrist_1_link, origin: {xyz: [-0.3922, 0, 0.1333]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_2_joint: {type: revolute, parent: wrist_1_link, child: wrist_2_link, origin: {xyz: [0, -0.0997, -2.044881182297852e-11], rpy: [1.570796327, 0, 0]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+  wrist_3_joint: {type: revolute, parent: wrist_2_link, child: wrist_3_link, origin: {xyz: [0, 0.0996, -2.042830148012698e-11], rpy: [1.570796326589793, 3.141592653589793, 3.141592653589793]}, axis: [0, 0, 1], limit: {lower: -6.283185307179586, upper: 6.283185307179586, effort: 28.0, velocity: 3.141592653589793}, dynamics: {damping: 0, friction: 0}}
+actuators:
+  shoulder_pan_motor: {joint: shoulder_pan_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  shoulder_lift_motor: {joint: shoulder_lift_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  elbow_motor: {joint: elbow_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_1_motor: {joint: wrist_1_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_2_motor: {joint: wrist_2_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+  wrist_3_motor: {joint: wrist_3_joint, command: [position, velocity, effort], state: [position, velocity, effort]}
+ros2_control:
+  ur5e:
+    plugin: ur_robot_driver/URPositionHardwareInterface
+    parameters: {robot_ip: "0.0.0.0", script_filename: "/opt/ros/jazzy/share/ur_client_library/resources/external_control.urscript", output_recipe_filename: "/opt/ros/jazzy/share/ur_robot_driver/resources/rtde_output_recipe.txt", input_recipe_filename: "/opt/ros/jazzy/share/ur_robot_driver/resources/rtde_input_recipe.txt", ur_type: ur5e, headless_mode: "False", reverse_port: "50001", script_sender_port: "50002", reverse_ip: "0.0.0.0", script_command_port: "50004", trajectory_port: "50003", tf_prefix: "", non_blocking_read: "True", servoj_gain: "2000", servoj_lookahead_time: "0.03", use_tool_communication: "False", kinematics/hash: calib_12788084448423163542, tool_voltage: "0", tool_parity: "0", tool_baud_rate: "115200", tool_stop_bits: "1", tool_rx_idle_chars: "1.5", tool_tx_idle_chars: "3.5", tool_device_name: "/tmp/ttyUR", tool_tcp_port: "54321", robot_receive_timeout: "0.04", verify_robot_model: "False", use_currents_as_efforts: "True"}
+    joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+    sensors:
+      tcp_fts_sensor: {state: {force.x: null, force.y: null, force.z: null, torque.x: null, torque.y: null, torque.z: null}}
+      tcp_pose: {state: {position.x: null, position.y: null, position.z: null, orientation.x: null, orientation.y: null, orientation.z: null, orientation.w: null}}
+    gpios:
+      speed_scaling: {command: {target_speed_fraction_cmd: null, target_speed_fraction_async_success: null}, state: {speed_scaling_factor: {initial_value: "1.0"}}}
+      gpio: {command: {standard_digital_output_cmd_0: null, standard_digital_output_cmd_1: null, standard_digital_output_cmd_2: null, standard_digital_output_cmd_3: null, standard_digital_output_cmd_4: null, standard_digital_output_cmd_5: null, standard_digital_output_cmd_6: null, standard_digital_output_cmd_7: null, standard_digital_output_cmd_8: null, standard_digital_output_cmd_9: null, standard_digital_output_cmd_10: null, standard_digital_output_cmd_11: null, standard_digital_output_cmd_12: null, standard_digital_output_cmd_13: null, standard_digital_output_cmd_14: null, standard_digital_output_cmd_15: null, standard_digital_output_cmd_16: null, standard_digital_output_cmd_17: null, standard_analog_output_cmd_0: null, standard_analog_output_cmd_1: null, analog_output_domain_cmd: null, tool_voltage_cmd: null, io_async_success: null}, state: {digital_output_0: null, digital_output_1: null, digital_output_2: null, digital_output_3: null, digital_output_4: null, digital_output_5: null, digital_output_6: null, digital_output_7: null, digital_output_8: null, digital_output_9: null, digital_output_10: null, digital_output_11: null, digital_output_12: null, digital_output_13: null, digital_output_14: null, digital_output_15: null, digital_output_16: null, digital_output_17: null, digital_input_0: null, digital_input_1: null, digital_input_2: null, digital_input_3: null, digital_input_4: null, digital_input_5: null, digital_input_6: null, digital_input_7: null, digital_input_8: null, digital_input_9: null, digital_input_10: null, digital_input_11: null, digital_input_12: null, digital_input_13: null, digital_input_14: null, digital_input_15: null, digital_input_16: null, digital_input_17: null, standard_analog_output_0: null, standard_analog_output_1: null, standard_analog_input_0: null, standard_analog_input_1: null, analog_io_type_0: null, analog_io_type_1: null, analog_io_type_2: null, analog_io_type_3: null, tool_mode: null, tool_output_voltage: null, tool_output_current: null, tool_temperature: null, tool_analog_input_0: null, tool_analog_input_1: null, tool_analog_input_type_0: null, tool_analog_input_type_1: null, robot_mode: null, robot_status_bit_0: null, robot_status_bit_1: null, robot_status_bit_2: null, robot_status_bit_3: null, safety_mode: null, safety_status_bit_0: null, safety_status_bit_1: null, safety_status_bit_2: null, safety_status_bit_3: null, safety_status_bit_4: null, safety_status_bit_5: null, safety_status_bit_6: null, safety_status_bit_7: null, safety_status_bit_8: null, safety_status_bit_9: null, safety_status_bit_10: null, program_running: null}}
+      payload: {command: {mass: null, cog.x: null, cog.y: null, cog.z: null, inertia.ixx: null, inertia.iyy: null, inertia.izz: null, inertia.ixy: null, inertia.ixz: null, inertia.iyz: null, transition_time: null, payload_async_success: null}, state: {mass: null, cog.x: null, cog.y: null, cog.z: null, inertia.ixx: null, inertia.iyy: null, inertia.izz: null, inertia.ixy: null, inertia.ixz: null, inertia.iyz: null}}
+      gravity: {command: {x: null, y: null, z: null, gravity_async_success: null}}
+      friction_model: {command: {viscous_0: null, viscous_1: null, viscous_2: null, viscous_3: null, viscous_4: null, viscous_5: null, coulomb_0: null, coulomb_1: null, coulomb_2: null, coulomb_3: null, coulomb_4: null, coulomb_5: null, async_success: null}}
+      resend_robot_program: {command: {resend_robot_program_cmd: null, resend_robot_program_async_success: null}}
+      hand_back_control: {command: {hand_back_control_cmd: null, hand_back_control_async_success: null}}
+      zero_ftsensor: {command: {zero_ftsensor_cmd: null, zero_ftsensor_async_success: null}}
+      freedrive_mode: {command: {async_success: null, enable: null, abort: null}}
+      tool_contact: {command: {tool_contact_set_state: null}, state: {tool_contact_result: null, tool_contact_state: null}}
+      system_interface: {state: {initialized: null}}
+      force_mode: {command: {task_frame_x: null, task_frame_y: null, task_frame_z: null, task_frame_rx: null, task_frame_ry: null, task_frame_rz: null, selection_vector_x: null, selection_vector_y: null, selection_vector_z: null, selection_vector_rx: null, selection_vector_ry: null, selection_vector_rz: null, wrench_x: null, wrench_y: null, wrench_z: null, wrench_rx: null, wrench_ry: null, wrench_rz: null, limits_x: null, limits_y: null, limits_z: null, limits_rx: null, limits_ry: null, limits_rz: null, type: null, damping: null, gain_scaling: null, disable_cmd: null, force_mode_async_success: null}}
+      trajectory_passthrough: {command: {setpoint_positions_0: null, setpoint_positions_1: null, setpoint_positions_2: null, setpoint_positions_3: null, setpoint_positions_4: null, setpoint_positions_5: null, setpoint_velocities_0: null, setpoint_velocities_1: null, setpoint_velocities_2: null, setpoint_velocities_3: null, setpoint_velocities_4: null, setpoint_velocities_5: null, setpoint_accelerations_0: null, setpoint_accelerations_1: null, setpoint_accelerations_2: null, setpoint_accelerations_3: null, setpoint_accelerations_4: null, setpoint_accelerations_5: null, transfer_state: null, time_from_start: null, abort: null, trajectory_size: null}}
+      twist: {command: {linear_velocity_x: null, linear_velocity_y: null, linear_velocity_z: null, angular_velocity_x: null, angular_velocity_y: null, angular_velocity_z: null}}
+      get_robot_software_version: {state: {get_version_major: {initial_value: "1"}, get_version_minor: null, get_version_build: null, get_version_bugfix: null}}
+initial: {shoulder_pan_joint: 0.0, shoulder_lift_joint: -1.57, elbow_joint: 0.0, wrist_1_joint: -1.57, wrist_2_joint: 0.0, wrist_3_joint: 0.0}
+# Not represented:
+#   - link world and its joint base_joint: the pose of the robot is that of its mount
+#   - safety_controller of joint shoulder_pan_joint
+#   - safety_controller of joint shoulder_lift_joint
+#   - safety_controller of joint elbow_joint
+#   - safety_controller of joint wrist_1_joint
+#   - safety_controller of joint wrist_2_joint
+#   - safety_controller of joint wrist_3_joint
+#   - rw_rate="0" of <ros2_control> 'ur5e'

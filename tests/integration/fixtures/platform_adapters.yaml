@@ -1,0 +1,5 @@
+# The same driver names, another platform: cameras behind one interface.
+drivers:
+  acme_camera: {package: test_adapters, launch: vendor_camera.launch.py}
+  gz_bridge: {package: test_adapters, launch: gazebo_camera.launch.py}
+world: world.sdf

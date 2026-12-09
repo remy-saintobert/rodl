@@ -1,0 +1,2 @@
+# What a migration's check generates; the rest of a work folder is kept, to compare again after a vendor update.
+migrations/*/out/

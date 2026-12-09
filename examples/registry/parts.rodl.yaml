@@ -1,0 +1,150 @@
+# Shared parts. They could be one file each: the registry indexes entries, not file names.
+schema: 1
+components:
+  arm@1.1.0:
+    description: Two-axis arm
+    parameters: {forearm_length: 0.35}
+    links:
+      base_link:
+        inertial: {mass: 4, origin: {xyz: [0, 0, 0.05]}, inertia: {ixx: 0.00973, ixy: 0, ixz: 0, iyy: 0.00973, iyz: 0, izz: 0.0128}}
+        visuals: {body: {origin: {xyz: [0, 0, 0.05]}, geometry: {cylinder: {radius: 0.08, length: 0.1}}}}
+        collisions: {body: {origin: {xyz: [0, 0, 0.05]}, geometry: {cylinder: {radius: 0.08, length: 0.1}}}}
+      upper_arm:
+        inertial: {mass: 3.5, origin: {xyz: [0, 0, 0.2]}, inertia: {ixx: 0.0484, ixy: 0, ixz: 0, iyy: 0.0484, iyz: 0, izz: 0.00354}}
+      forearm:
+        inertial: {mass: 2, origin: {xyz: [0, 0, "${forearm_length / 2}"]}, inertia: {ixx: 0.021, ixy: 0, ixz: 0, iyy: 0.021, iyz: 0, izz: 0.00123}}
+    joints:
+      shoulder: {type: revolute, parent: base_link, child: upper_arm, origin: {xyz: [0, 0, 0.1]}, axis: [0, 1, 0], limit: {lower: "${-pi/2}", upper: "${pi/2}", effort: 150, velocity: 2}, dynamics: {damping: 1.0, friction: 0.2}}
+      elbow: {type: revolute, parent: upper_arm, child: forearm, origin: {xyz: [0, 0, 0.4]}, axis: [0, 1, 0], limit: {lower: -2.6, upper: 2.6, effort: 80, velocity: 3}}
+    frames:
+      flange: {parent: forearm, origin: {xyz: [0, 0, "${forearm_length}"]}}
+    actuators:
+      shoulder_motor: {joint: shoulder, command: [position], state: [position, velocity]}
+      elbow_motor: {joint: elbow, command: [position], state: [position, velocity]}
+
+  gripper@1.0.0:
+    description: Parallel gripper, one finger driven
+    links:
+      palm: {collisions: {shell: {geometry: {box: {size: [0.08, 0.1, 0.05]}}}}, inertial: {mass: 0.6, inertia: {ixx: 0.0006, ixy: 0, ixz: 0, iyy: 0.0004, iyz: 0, izz: 0.0008}}}
+      finger: {inertial: {mass: 0.05, inertia: {ixx: 0.00002, ixy: 0, ixz: 0, iyy: 0.00002, iyz: 0, izz: 0.00001}}}
+    joints:
+      slide: {type: prismatic, parent: palm, child: finger, axis: [0, 1, 0], limit: {lower: 0, upper: 0.03, effort: 40, velocity: 0.1}}
+    frames:
+      tcp: {parent: palm, origin: {xyz: [0, 0, 0.1]}}
+    simulation:
+      gazebo: {collisions: {palm/shell: {sdf: {surface: {friction: {ode: {mu: 0.9, mu2: 0.9}}}}}}}
+    actuators:
+      slide_motor: {joint: slide, command: [position], state: [position]}
+
+  camera@1.0.0:
+    description: Depth camera
+    parameters: {fov: 1.2, near: 0.2, far: 6}
+    links:
+      body: {inertial: {mass: 0.1, inertia: {ixx: 0.00007, ixy: 0, ixz: 0, iyy: 0.00001, iyz: 0, izz: 0.00007}}}
+    frames:
+      optical: {parent: body, origin: {xyz: [0.0125, 0, 0.0125], rpy: ["${-pi/2}", 0, "${-pi/2}"]}}
+
+  camera_b@2.0.0:
+    description: Another depth camera
+    parameters: {fov: 1.0, near: 0.1, far: 4}
+    links:
+      housing: {inertial: {mass: 0.15, inertia: {ixx: 0.0001, ixy: 0, ixz: 0, iyy: 0.00002, iyz: 0, izz: 0.0001}}}
+    frames:
+      optical: {parent: housing, origin: {xyz: [0.015, 0, 0.02], rpy: ["${-pi/2}", 0, "${-pi/2}"]}}
+
+  table@1.0.0:
+    description: Table with two places
+    links:
+      top: {collisions: {top: {geometry: {box: {size: [2, 1, 0.1]}}}}}
+    simulation:
+      gazebo: {collisions: {top/top: {sdf: {surface: {friction: {ode: {mu: 0.6}}}}}}}
+    frames:
+      left: {parent: top, origin: {xyz: [-0.6, 0, 0.05]}}
+      right: {parent: top, origin: {xyz: [0.6, 0, 0.05]}}
+
+drivers:
+  acme_arm@1.0.0:
+    component: arm@^1.1.0
+    drivers:
+      real: {ros2_control: {main: {plugin: acme_arm/ArmSystem, parameters: {robot_ip: 192.168.0.10, rate: 500}}}}
+      mock: {ros2_control: {main: {plugin: mock_components/GenericSystem}}}
+    controllers:
+      trajectory:
+        type: joint_trajectory_controller/JointTrajectoryController
+        parameters:
+          joints: ["${joint:shoulder}", "${joint:elbow}"]
+          command_interfaces: [position]
+          state_interfaces: [position, velocity]
+
+  arm_gazebo@1.0.0:                         # another supplier, the same component
+    component: arm@^1.1.0
+    drivers:
+      gazebo: {ros2_control: {main: {plugin: gz_ros2_control/GazeboSimSystem}}}
+
+  acme_gripper@1.0.0:
+    description: Run by its own driver when real
+    component: gripper@^1.0.0
+    drivers:
+      real: {process: {name: acme_gripper, parameters: {port: /dev/ttyUSB0, baudrate: 115200, joint: "${joint:slide}"}}}
+      mock: {ros2_control: {main: {plugin: mock_components/GenericSystem}}}
+      gazebo:
+        ros2_control: {main: {plugin: gz_ros2_control/GazeboSimSystem}}
+        gazebo: {sensors: {touch: {type: contact, at: palm, sdf: {contact: {collision: "${collision:palm/shell}", topic: "${topic:touch}"}}}}}
+
+  acme_camera@1.0.0:
+    component: camera@^1.0.0
+    parameters: {width: 1280, height: 720, rate: 30}
+    drivers:
+      real: {process: {name: acme_camera, parameters: {serial: "", width: "${width}", height: "${height}", frame_id: "${frame:optical}"}}}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [depth, camera_info]
+            expand_gz_topic_names: true
+            bridges:
+              depth: {ros_topic_name: "${topic:depth}", gz_topic_name: "${topic:depth}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              camera_info: {ros_topic_name: "${topic:camera_info}", gz_topic_name: "${topic:camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+        gazebo:
+          sensors:
+            depth:
+              type: depth_camera
+              at: optical
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}        # a Gazebo camera looks along +x, an optical frame along +z
+              topic: depth
+              sdf:
+                update_rate: ${rate}
+                gz_frame_id: ${frame:optical}
+                camera:
+                  horizontal_fov: ${component.fov}
+                  image: {width: "${width}", height: "${height}"}
+                  clip: {near: "${component.near}", far: "${component.far}"}
+
+  acme_camera_b@1.0.0:
+    component: camera_b@^2.0.0
+    parameters: {width: 640, height: 480, rate: 60}
+    drivers:
+      real: {process: {name: acme_camera_b, parameters: {serial: "", frame_id: "${frame:optical}"}}}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [depth, camera_info]
+            expand_gz_topic_names: true
+            bridges:
+              depth: {ros_topic_name: "${topic:depth}", gz_topic_name: "${topic:depth}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              camera_info: {ros_topic_name: "${topic:camera_info}", gz_topic_name: "${topic:camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+        gazebo:
+          sensors:
+            depth:
+              type: depth_camera
+              at: optical
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}        # a Gazebo camera looks along +x, an optical frame along +z
+              topic: depth
+              sdf:
+                update_rate: ${rate}
+                gz_frame_id: ${frame:optical}
+                camera:
+                  horizontal_fov: ${component.fov}
+                  image: {width: "${width}", height: "${height}"}
+                  clip: {near: "${component.near}", far: "${component.far}"}

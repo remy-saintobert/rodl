@@ -1,0 +1,13 @@
+# urdf_to_rodl: the content of robot 'ur_to_robotiq', names unchanged, numbers as written.
+# Not a document: move each part to its component, driver set or profile.
+links:
+  ur_to_robotiq_link:
+    inertial: {mass: 0.01, inertia: {ixx: 0.000044, ixy: 0.0, ixz: 0.0, iyy: 0.000027, iyz: 0.0, izz: 0.000027}}
+    visuals:
+      visual: {geometry: {mesh: {file: "package://robotiq_description/meshes/visual/ur_to_robotiq_adapter.dae"}}}
+    collisions:
+      collision: {geometry: {mesh: {file: "package://robotiq_description/meshes/collision/ur_to_robotiq_adapter.stl"}}}
+frames:
+  gripper_mount_link: {parent: ur_to_robotiq_link, origin: {xyz: [0, 0, 0.011]}}
+# Not represented:
+#   - link world and its joint ur_to_robotiq_joint: the pose of the robot is that of its mount

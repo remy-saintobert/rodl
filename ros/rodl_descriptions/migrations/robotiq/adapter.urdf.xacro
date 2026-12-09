@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- Work file of the migration: robotiq_description gives the adapter as a macro only, with no top-level file.
+     Expands it alone, on an empty world link, with its defaults (prefix "", rotation 0.0). -->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur_to_robotiq">
+    <xacro:include filename="$(find robotiq_description)/urdf/ur_to_robotiq_adapter.urdf.xacro" />
+    <link name="world" />
+    <xacro:ur_to_robotiq prefix="" connected_to="world" />
+</robot>

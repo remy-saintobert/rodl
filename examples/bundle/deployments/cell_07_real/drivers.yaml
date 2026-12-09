@@ -1,0 +1,23 @@
+schema: 1
+robot:
+  name: 'cell_07'
+  version: '1.0.0'
+deployment: 'cell_07_real'
+profile: 'picking_cell_real@1.0.0'
+description: 'robot.urdf'
+drivers:
+  gripper:
+    component: 'gripper@1.0.0'
+    driver: 'acme_gripper'
+    parameters: 'drivers/gripper.yaml'
+  wrist_camera:
+    component: 'camera@1.0.0'
+    driver: 'acme_camera'
+    parameters: 'drivers/wrist_camera.yaml'
+controllers:
+  file: 'controllers.yaml'
+  names:
+  - 'arm_trajectory'
+  - 'joint_state_broadcaster'
+ros2_control:
+- 'arm'

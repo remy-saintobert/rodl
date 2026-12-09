@@ -1,0 +1,21 @@
+# The test matrix of scripts/test-matrix.sh, one job per target, in the devcontainer images.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [no-ros, humble, jazzy]
+    steps:
+      - uses: actions/checkout@v4
+      # The images run as UID 1000; the runner checks out as another user.
+      - run: chmod -R a+rwX .
+      - run: scripts/check-images.sh ${{ matrix.target }}
+      - run: scripts/test-matrix.sh ${{ matrix.target }}

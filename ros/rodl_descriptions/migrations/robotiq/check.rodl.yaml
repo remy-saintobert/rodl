@@ -1,0 +1,56 @@
+# Only to generate what the comparison needs; never part of the description.
+schema: 1
+assemblies:
+  robotiq_check@1.0.0:
+    mounts:
+      gripper: {component: robotiq_2f_85@1.0.0, prefix: ""}
+  ur_to_robotiq_check@1.0.0:
+    mounts:
+      adapter: {component: ur_to_robotiq_adapter@1.0.0, prefix: ""}
+
+instances:
+  robotiq_check:
+    version: 1.0.0
+    assembly: robotiq_check@1.0.0
+  ur_to_robotiq_check:
+    version: 1.0.0
+    assembly: ur_to_robotiq_check@1.0.0
+
+profiles:
+  robotiq_check_mock@1.0.0:
+    assembly: robotiq_check@^1.0.0
+    drivers:
+      gripper: {driver: robotiq_description@0.0.1/mock}
+    initial: {gripper: {robotiq_85_left_knuckle_joint: 0.7929}}
+
+  robotiq_check_real@1.0.0:
+    assembly: robotiq_check@^1.0.0
+    drivers:
+      gripper: {driver: robotiq_description@0.0.1/real}
+    initial: {gripper: {robotiq_85_left_knuckle_joint: 0.7929}}
+
+  robotiq_check_gazebo@1.0.0:
+    assembly: robotiq_check@^1.0.0
+    simulator:
+      engine: gazebo
+      fixed_base: true
+      solver: bullet-featherstone      # the gripper's mimic joints (GZ-13)
+      plugins:
+        ros2_control:
+          filename: gz_ros2_control-system
+          class: gz_ros2_control::GazeboSimROS2ControlPlugin
+          parameters: {parameters: "${generated:controllers}"}
+    drivers:
+      gripper: {driver: robotiq_description@0.0.1/gazebo}
+    initial: {gripper: {robotiq_85_left_knuckle_joint: 0.7929}}
+
+deployments:
+  robotiq_check_mock:
+    instance: robotiq_check
+    profile: robotiq_check_mock@1.0.0
+  robotiq_check_real:
+    instance: robotiq_check
+    profile: robotiq_check_real@1.0.0
+  robotiq_check_gazebo:
+    instance: robotiq_check
+    profile: robotiq_check_gazebo@1.0.0

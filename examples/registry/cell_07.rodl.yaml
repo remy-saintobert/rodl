@@ -1,0 +1,30 @@
+schema: 1
+instances:
+  cell_07:                                      # the unit: what was measured
+    version: 1.0.0
+    assembly: picking_cell@1.0.0
+    mounts:
+      arm: {parameters: {forearm_length: 0.3512}}
+      wrist_camera: {attach: {origin: {xyz: [0.0412, 0.0021, 0.0198]}}}   # hand-eye calibration
+
+deployments:
+  cell_07_real:
+    instance: cell_07
+    profile: picking_cell_real@1.0.0
+    drivers:
+      arm: {ros2_control: {main: {parameters: {robot_ip: 10.0.7.21}}}}
+      gripper: {process: {parameters: {port: /dev/gripper}}}
+      wrist_camera: {parameters: {width: 640, height: 480}, process: {parameters: {serial: "8412"}}}
+      scene_camera: {driver: none}              # out of order on this unit
+
+  cell_07_desk:
+    instance: cell_07
+    profile: picking_cell_desk@1.0.0
+    drivers:
+      wrist_camera: {parameters: {width: 640, height: 480}, process: {parameters: {serial: "8412"}}}
+
+  cell_07_gazebo:
+    instance: cell_07
+    profile: picking_cell_gazebo@1.0.0
+    drivers:
+      wrist_camera: {parameters: {width: 640, height: 480}}

@@ -1,0 +1,108 @@
+# Intel RealSense D435i, migrated from realsense2_description 4.59.1 (ROS 2 Jazzy):
+# urdf/test_d435i_camera.urdf.xacro (macro sensor_d435i of _d435i.urdf.xacro), with use_nominal_extrinsics:=true.
+# Driver: realsense2_camera 4.59.1 (launch/rs_launch.py). Local names are the vendor's: the driver stamps its data with
+# them, <tf_prefix><camera_name>_..., with camera_name "camera".
+# Not migrated (realsense2_description options): add_plug:=true (a USB plug link on camera_link, no inertial),
+# use_mesh:=false (a box visual instead of meshes/d435.dae).
+# The values marked "chosen" are in no file of the vendor; see migrations/realsense/report.md.
+schema: 1
+components:
+  realsense_d435i@1.0.0:
+    description: >-
+      Intel RealSense D435i depth camera with IMU, in its aluminium case, from realsense2_description 4.59.1
+      (_d435.urdf.xacro, _d435i_imu_modules.urdf.xacro, nominal extrinsics). Placed by its bottom screw.
+    parameters:
+      depth_fov: ${radians(87)}       # chosen: horizontal field of view of the depth stream, 16:9 profiles (datasheet)
+      color_fov: ${radians(69)}       # chosen: horizontal field of view of the colour stream, 16:9 profiles (datasheet)
+      depth_near: 0.28                # chosen: minimum depth distance at 1280x720 (datasheet); less at 848x480
+      depth_far: 10.0                 # chosen: ideal maximum range (datasheet)
+    root: camera_bottom_screw_frame
+    links:
+      camera_link:
+        # The vendor: "The following are not reliable values, and should not be used for modeling".
+        inertial: {mass: 0.072, inertia: {ixx: 0.003881243, ixy: 0.0, ixz: 0.0, iyy: 0.000498940, iyz: 0.0, izz: 0.003879257}}
+        visuals:
+          visual: {origin: {xyz: [0.0043, -0.0175, 0], rpy: [1.5707963267948966, 0, 1.5707963267948966]}, geometry: {mesh: {file: "package://realsense2_description/meshes/d435.dae"}}}
+        collisions:
+          collision: {origin: {xyz: [0, -0.0175, 0]}, geometry: {box: {size: [0.02505, 0.09, 0.025]}}}
+    frames:
+      # The source's camera_link_joint, from camera_bottom_screw_frame to camera_link, inverted (CMP-13).
+      camera_bottom_screw_frame: {parent: camera_link, origin: {xyz: [-0.010600000000000002, -0.0175, -0.0125]}}
+      camera_depth_frame: {parent: camera_link}
+      camera_depth_optical_frame: {parent: camera_depth_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+      camera_infra1_frame: {parent: camera_link}
+      camera_infra1_optical_frame: {parent: camera_infra1_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+      camera_infra2_frame: {parent: camera_link, origin: {xyz: [0, -0.05, 0]}}
+      camera_infra2_optical_frame: {parent: camera_infra2_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+      camera_color_frame: {parent: camera_link, origin: {xyz: [0, 0.015, 0]}}
+      camera_color_optical_frame: {parent: camera_color_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+      camera_accel_frame: {parent: camera_link, origin: {xyz: [-0.01174, -0.00552, 0.0051]}}
+      camera_accel_optical_frame: {parent: camera_accel_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+      camera_gyro_frame: {parent: camera_link, origin: {xyz: [-0.01174, -0.00552, 0.0051]}}
+      camera_gyro_optical_frame: {parent: camera_gyro_frame, origin: {rpy: [-1.5707963267948966, 0, -1.5707963267948966]}}
+
+drivers:
+  realsense2_camera@4.59.1:
+    description: >-
+      The realsense2_camera node of realsense2_camera 4.59.1 (real), and a Gazebo camera written by the migration
+      (no vendor file describes one), sharing the stream profiles.
+    component: realsense_d435i@^1.0.0
+    parameters:
+      serial_no: ""                   # of the unit: the driver's default, any device (usb_port_id, device_type: defaults)
+      depth_width: 848                # chosen (rs_launch.py: 0,0,0, the device's default): 16:9, as depth_fov
+      depth_height: 480
+      depth_fps: 30
+      color_width: 1280               # chosen (rs_launch.py: 0,0,0, the device's default): 16:9, as color_fov
+      color_height: 720
+      color_fps: 30
+    drivers:
+      real:
+        process:
+          name: realsense2_camera
+          parameters:
+            camera_name: camera                  # the frames are <tf_prefix>camera_...: fixed by the local names
+            tf_prefix: ${prefix:}
+            serial_no: ${serial_no}
+            publish_tf: false                    # the URDF publishes the frames (nominal extrinsics)
+            enable_gyro: false                   # vendor launch default; the cell can enable it
+            enable_accel: false
+            depth_module.depth_profile: ${depth_width},${depth_height},${depth_fps}
+            rgb_camera.color_profile: ${color_width},${color_height},${color_fps}
+      gazebo:
+        process:
+          name: gz_bridge
+          parameters:
+            bridge_names: [depth_image, depth_camera_info, color_image, color_camera_info]
+            expand_gz_topic_names: true
+            bridges:
+              depth_image: {ros_topic_name: "${topic:depth/image_rect_raw}", gz_topic_name: "${topic:depth/image_rect_raw}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              depth_camera_info: {ros_topic_name: "${topic:depth/camera_info}", gz_topic_name: "${topic:depth/camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+              color_image: {ros_topic_name: "${topic:color/image_raw}", gz_topic_name: "${topic:color/image_raw}", ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+              color_camera_info: {ros_topic_name: "${topic:color/camera_info}", gz_topic_name: "${topic:color/camera_info}", ros_type_name: sensor_msgs/msg/CameraInfo, gz_type_name: gz.msgs.CameraInfo, direction: GZ_TO_ROS}
+        gazebo:
+          sensors:
+            depth:
+              type: depth_camera
+              at: camera_depth_optical_frame
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}        # a Gazebo camera looks along +x, an optical frame along +z
+              topic: depth/image_rect_raw
+              sdf:
+                update_rate: ${depth_fps}
+                gz_frame_id: ${frame:camera_depth_optical_frame}
+                camera:
+                  optical_frame_id: ${frame:camera_depth_optical_frame}
+                  horizontal_fov: ${component.depth_fov}
+                  image: {width: "${depth_width}", height: "${depth_height}"}
+                  clip: {near: "${component.depth_near}", far: "${component.depth_far}"}
+            color:
+              type: camera
+              at: camera_color_optical_frame
+              origin: {rpy: ["${pi/2}", "${-pi/2}", 0]}
+              topic: color/image_raw
+              sdf:
+                update_rate: ${color_fps}
+                gz_frame_id: ${frame:camera_color_optical_frame}
+                camera:
+                  optical_frame_id: ${frame:camera_color_optical_frame}
+                  horizontal_fov: ${component.color_fov}
+                  image: {width: "${color_width}", height: "${color_height}"}

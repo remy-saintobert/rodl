@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- The nominal ur5e_cell, from the vendor packages: what compare_urdf.py compares the generated URDF with. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cell">
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+  <xacro:include filename="$(find robotiq_description)/urdf/ur_to_robotiq_adapter.urdf.xacro"/>
+  <xacro:include filename="$(find robotiq_description)/urdf/robotiq_2f_85_macro.urdf.xacro"/>
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435i.urdf.xacro"/>
+  <link name="world"/>
+  <xacro:ur_robot name="ur5e" tf_prefix="arm_" parent="world"
+    joint_limits_parameters_file="$(find ur_description)/config/ur5e/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur5e/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur5e/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur5e/visual_parameters.yaml"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:ur_robot>
+  <xacro:ur_to_robotiq prefix="gripper_" connected_to="arm_tool0"/>
+  <xacro:robotiq_gripper name="g" prefix="gripper_" parent="gripper_gripper_mount_link" include_ros2_control="false"><origin xyz="0 0 0" rpy="0 0 0"/></xacro:robotiq_gripper>
+  <xacro:sensor_d435i parent="arm_tool0" name="wrist_camera" use_nominal_extrinsics="true"><origin xyz="0 -0.07 0.02" rpy="0 ${-pi/2} ${pi/2}"/></xacro:sensor_d435i>
+</robot>

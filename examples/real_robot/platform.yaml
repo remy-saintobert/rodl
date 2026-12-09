@@ -1,0 +1,7 @@
+# The platform of the UR5e cell: what belongs to the machine, not to the robot.
+# Each driver of the bundle names an executable here; the world is for Gazebo.
+drivers:
+  gz_bridge: {package: ros_gz_bridge, executable: parameter_bridge}
+  realsense2_camera: {package: realsense2_camera, executable: realsense2_camera_node}
+  ur_robot_driver: {package: ur_robot_driver, executable: dashboard_client}
+world: world.sdf

@@ -1,0 +1,2132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RODL source format 2",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "if": {
+          "required": [
+            "extends"
+          ]
+        },
+        "then": {
+          "$ref": "#/definitions/component-override"
+        },
+        "else": {
+          "$ref": "#/definitions/component"
+        }
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+      }
+    },
+    "assemblies": {
+      "type": "object",
+      "additionalProperties": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/assembly"
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "mounts"
+                ]
+              },
+              {
+                "required": [
+                  "extends"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+      }
+    },
+    "instances": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/instance"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      }
+    },
+    "drivers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/driver-set"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/profile"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*@(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+      }
+    },
+    "deployments": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/deployment"
+      },
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema"
+  ],
+  "definitions": {
+    "component": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/link"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/joint"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "frames": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/frame"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "actuators": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/actuator"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "root": {
+          "type": "string"
+        },
+        "simulation": {
+          "$ref": "#/definitions/simulation"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "links"
+      ],
+      "description": "A component"
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "inertial": {
+          "$ref": "#/definitions/inertial"
+        },
+        "visuals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "collisions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A link"
+    },
+    "inertial": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "inertia": {
+          "$ref": "#/definitions/inertia"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "mass",
+        "inertia"
+      ],
+      "description": "An inertial"
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "xyz": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rpy": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "description": "An origin"
+    },
+    "inertia": {
+      "type": "object",
+      "properties": {
+        "ixx": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "ixy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "ixz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "iyy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "iyz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "izz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ixx",
+        "ixy",
+        "ixz",
+        "iyy",
+        "iyz",
+        "izz"
+      ],
+      "description": "An inertia"
+    },
+    "shape": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        },
+        "material": {
+          "$ref": "#/definitions/material"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "geometry"
+      ],
+      "description": "A shape"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "box": {
+          "$ref": "#/definitions/box"
+        },
+        "cylinder": {
+          "$ref": "#/definitions/cylinder"
+        },
+        "sphere": {
+          "$ref": "#/definitions/sphere"
+        },
+        "mesh": {
+          "$ref": "#/definitions/mesh"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A geometry",
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "box": {
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "size"
+      ],
+      "description": "A box"
+    },
+    "cylinder": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "length": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "radius",
+        "length"
+      ],
+      "description": "A cylinder"
+    },
+    "sphere": {
+      "type": "object",
+      "properties": {
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "radius"
+      ],
+      "description": "A sphere"
+    },
+    "mesh": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "file"
+      ],
+      "description": "A mesh"
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "color"
+      ],
+      "description": "A material"
+    },
+    "shape-2": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "geometry"
+      ],
+      "description": "A shape"
+    },
+    "joint": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "revolute",
+            "continuous",
+            "prismatic",
+            "fixed",
+            "floating",
+            "planar"
+          ]
+        },
+        "parent": {
+          "type": "string"
+        },
+        "child": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "limit": {
+          "$ref": "#/definitions/limit"
+        },
+        "dynamics": {
+          "$ref": "#/definitions/dynamics"
+        },
+        "mimic": {
+          "$ref": "#/definitions/mimic"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "parent",
+        "child"
+      ],
+      "description": "A joint"
+    },
+    "limit": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "velocity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A limit"
+    },
+    "dynamics": {
+      "type": "object",
+      "properties": {
+        "damping": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "friction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A dynamics"
+    },
+    "mimic": {
+      "type": "object",
+      "properties": {
+        "joint": {
+          "type": "string"
+        },
+        "multiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "joint"
+      ],
+      "description": "A mimic"
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "parent"
+      ],
+      "description": "A frame"
+    },
+    "actuator": {
+      "type": "object",
+      "properties": {
+        "joint": {
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "position",
+              "velocity",
+              "acceleration",
+              "effort"
+            ]
+          }
+        },
+        "state": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "position",
+              "velocity",
+              "acceleration",
+              "effort"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "joint"
+      ],
+      "description": "An actuator"
+    },
+    "simulation": {
+      "type": "object",
+      "properties": {
+        "gazebo": {
+          "$ref": "#/definitions/gazebo-body"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A simulation"
+    },
+    "gazebo-body": {
+      "type": "object",
+      "properties": {
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/link-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/joint-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "collisions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-3"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*/[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "visuals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-4"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*/[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A gazebo body"
+    },
+    "link-2": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A link"
+    },
+    "joint-2": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A joint"
+    },
+    "shape-3": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "shape-4": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "component-override": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/link-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/joint-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "frames": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/frame-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "actuators": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/actuator-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "root": {
+          "type": "string"
+        },
+        "simulation": {
+          "$ref": "#/definitions/simulation-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A component"
+    },
+    "link-override": {
+      "type": "object",
+      "properties": {
+        "inertial": {
+          "$ref": "#/definitions/inertial-override"
+        },
+        "visuals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "collisions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-override-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A link"
+    },
+    "inertial-override": {
+      "type": "object",
+      "properties": {
+        "mass": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        },
+        "inertia": {
+          "$ref": "#/definitions/inertia-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "An inertial"
+    },
+    "origin-override": {
+      "type": "object",
+      "properties": {
+        "xyz": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rpy": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false,
+      "description": "An origin"
+    },
+    "inertia-override": {
+      "type": "object",
+      "properties": {
+        "ixx": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "ixy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "ixz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "iyy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "iyz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "izz": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "An inertia"
+    },
+    "shape-override": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        },
+        "material": {
+          "$ref": "#/definitions/material-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "material-override": {
+      "type": "object",
+      "properties": {
+        "color": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false,
+      "description": "A material"
+    },
+    "shape-override-2": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        },
+        "geometry": {
+          "$ref": "#/definitions/geometry"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "joint-override": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "revolute",
+            "continuous",
+            "prismatic",
+            "fixed",
+            "floating",
+            "planar"
+          ]
+        },
+        "parent": {
+          "type": "string"
+        },
+        "child": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\$\\{[^{}]+\\}$"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "limit": {
+          "$ref": "#/definitions/limit-override"
+        },
+        "dynamics": {
+          "$ref": "#/definitions/dynamics-override"
+        },
+        "mimic": {
+          "$ref": "#/definitions/mimic-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A joint"
+    },
+    "limit-override": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "effort": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "velocity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A limit"
+    },
+    "dynamics-override": {
+      "type": "object",
+      "properties": {
+        "damping": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "friction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A dynamics"
+    },
+    "mimic-override": {
+      "type": "object",
+      "properties": {
+        "joint": {
+          "type": "string"
+        },
+        "multiplier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "A mimic"
+    },
+    "frame-override": {
+      "type": "object",
+      "properties": {
+        "parent": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A frame"
+    },
+    "actuator-override": {
+      "type": "object",
+      "properties": {
+        "joint": {
+          "type": "string"
+        },
+        "reduction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "position",
+              "velocity",
+              "acceleration",
+              "effort"
+            ]
+          }
+        },
+        "state": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "position",
+              "velocity",
+              "acceleration",
+              "effort"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "An actuator"
+    },
+    "simulation-override": {
+      "type": "object",
+      "properties": {
+        "gazebo": {
+          "$ref": "#/definitions/gazebo-body-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A simulation"
+    },
+    "gazebo-body-override": {
+      "type": "object",
+      "properties": {
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/link-override-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/joint-override-2"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "collisions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-override-3"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*/[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "visuals": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/shape-override-4"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*/[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A gazebo body"
+    },
+    "link-override-2": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A link"
+    },
+    "joint-override-2": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A joint"
+    },
+    "shape-override-3": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "shape-override-4": {
+      "type": "object",
+      "properties": {
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A shape"
+    },
+    "assembly": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "mounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/mount-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "An assembly"
+    },
+    "mount-override": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "string"
+        },
+        "assembly": {
+          "type": "string"
+        },
+        "attach": {
+          "$ref": "#/definitions/attachment-override"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/link-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "joints": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/joint-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "frames": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/frame-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "actuators": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/actuator-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "simulation": {
+          "$ref": "#/definitions/simulation-override"
+        },
+        "mounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/mount-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A mount"
+    },
+    "attachment-override": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "An attachment"
+    },
+    "instance": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "assembly": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "mounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/mount-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "assembly"
+      ],
+      "description": "An instance"
+    },
+    "driver-set": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "component": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "drivers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/driver"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "controllers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/controller"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "component"
+      ],
+      "description": "A driver set"
+    },
+    "driver": {
+      "type": "object",
+      "properties": {
+        "process": {
+          "$ref": "#/definitions/process"
+        },
+        "ros2_control": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/hardware"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "gazebo": {
+          "$ref": "#/definitions/gazebo-block"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A driver",
+      "minProperties": 1
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "description": "A process"
+    },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "plugin": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "system",
+            "sensor",
+            "actuator"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "sensors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor-or-a-GPIO"
+          }
+        },
+        "gpios": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor-or-a-GPIO"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "plugin"
+      ],
+      "description": "A hardware"
+    },
+    "sensor-or-a-GPIO": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "object"
+        },
+        "state": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A sensor or a gpio"
+    },
+    "gazebo-block": {
+      "type": "object",
+      "properties": {
+        "sensors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "plugins": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/plugin"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A gazebo block"
+    },
+    "sensor": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "joint": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "description": "A sensor"
+    },
+    "plugin": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "filename",
+        "class"
+      ],
+      "description": "A plugin"
+    },
+    "controller": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "description": "A controller"
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "assembly": {
+          "type": "string"
+        },
+        "drivers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/choice-of-driver"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?:/[A-Za-z][A-Za-z0-9_-]*)*$"
+          }
+        },
+        "controllers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/choice-of-controller"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "controller_manager": {
+          "type": "object"
+        },
+        "simulator": {
+          "$ref": "#/definitions/simulator-override"
+        },
+        "initial": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "assembly"
+      ],
+      "description": "A profile"
+    },
+    "choice-of-driver": {
+      "type": "object",
+      "properties": {
+        "driver": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "process": {
+          "$ref": "#/definitions/process-override"
+        },
+        "ros2_control": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/hardware-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "gazebo": {
+          "$ref": "#/definitions/gazebo-block-override"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A choice of driver"
+    },
+    "process-override": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A process"
+    },
+    "hardware-override": {
+      "type": "object",
+      "properties": {
+        "plugin": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "system",
+            "sensor",
+            "actuator"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "joints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "sensors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor-or-a-GPIO-override"
+          }
+        },
+        "gpios": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor-or-a-GPIO-override"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A hardware"
+    },
+    "sensor-or-a-GPIO-override": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "object"
+        },
+        "state": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A sensor or a gpio"
+    },
+    "gazebo-block-override": {
+      "type": "object",
+      "properties": {
+        "sensors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/sensor-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "plugins": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/plugin-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "A gazebo block"
+    },
+    "sensor-override": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        },
+        "joint": {
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/definitions/origin-override"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A sensor"
+    },
+    "plugin-override": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A plugin"
+    },
+    "choice-of-controller": {
+      "type": "object",
+      "properties": {
+        "controller": {
+          "type": "string"
+        },
+        "mount": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A choice of controller"
+    },
+    "simulator-override": {
+      "type": "object",
+      "properties": {
+        "engine": {
+          "enum": [
+            "gazebo"
+          ]
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\$\\{[^{}]+\\}$"
+            }
+          ]
+        },
+        "solver": {
+          "type": "string"
+        },
+        "fixed_base": {
+          "type": "boolean"
+        },
+        "plugins": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/plugin-override"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "sdf": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A simulator"
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "drivers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/choice-of-driver"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*(?:/[A-Za-z][A-Za-z0-9_-]*)*$"
+          }
+        },
+        "controllers": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/choice-of-controller"
+          },
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "instance",
+        "profile"
+      ],
+      "description": "A deployment"
+    }
+  }
+}

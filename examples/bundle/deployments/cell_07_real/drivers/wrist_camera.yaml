@@ -1,0 +1,6 @@
+/**:
+  ros__parameters:
+    serial: '8412'
+    width: 640
+    height: 480
+    frame_id: 'wrist_camera_optical'

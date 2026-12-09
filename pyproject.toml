@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rodl"
+version = "0.1.0"
+description = "RODL, Robot Overlay Description Language: describe a robot once, generate the bundle that runs it, real or simulated."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+# Every dependency is also an exec_depend of package.xml (PKG-3). Lower bounds
+# are the versions of Ubuntu 22.04 / ROS 2 Humble (PKG-4).
+dependencies = [
+  "ruamel.yaml>=0.17.16",
+]
+
+[project.urls]
+Homepage = "https://github.com/remy-saintobert/rodl"
+Issues = "https://github.com/remy-saintobert/rodl/issues"
+
+[project.scripts]
+rodl = "rodl.cli:main"
+
+[dependency-groups]
+# Also test_depend of package.xml; lower bounds those of Ubuntu 22.04.
+dev = ["pytest>=6.2.5", "jsonschema>=3.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
