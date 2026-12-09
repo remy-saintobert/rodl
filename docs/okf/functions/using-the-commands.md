@@ -4,7 +4,7 @@ title: "Checking and generating from the command line"
 description: "Check registry definitions and compatibility ranges, generate packages, and inspect resolved robots."
 tags: [cli, diagnostics, registry, schema]
 status: draft
-code_state: a0f1952
+code_state: d46e325
 code: [src/rodl/__main__.py, src/rodl/cli.py, src/rodl/audit.py, src/rodl/inspection.py, src/rodl/schemas.py, src/rodl/description/assemblies.py, src/rodl/description/robot.py, src/rodl/execution/profiles.py, src/rodl/diagnostics/render.py, src/rodl/diagnostics/catalogue.py, src/rodl/registry/index.py, src/rodl/description/nodes.py, scripts/rodl, scripts/test-matrix.sh, ros/rodl/CMakeLists.txt, pyproject.toml]
 tests: [tests/unit/test_cli.py, tests/unit/test_schemas.py, tests/unit/test_guide.py]
 ---

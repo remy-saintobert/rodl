@@ -9,9 +9,9 @@ generated: { by: claude-code/opus-5-5, at: 2026-12-01T12:00:00Z }
 
 # Decision
 
-User, 2026-11-26 to 2026-12-01 (M1). Applies [a registry is read where its files are](registry-roots.md).
+User, 2026-11-26 to 2026-12-01. Applies [a registry is read where its files are](registry-roots.md).
 
-- `read(folders, packages=None)`: the caller passes the ament index (`PackageIndex.from_environment()`) or nothing; without it the environment is not read. Whether the command reads the index by default is for M8. Folders are read first, then packages in the order of the prefixes.
+- `read(folders, packages=None)`: the caller passes the ament index (`PackageIndex.from_environment()`) or nothing; without it the environment is not read. The commands read the index only with `--ament` ([using the commands](../functions/using-the-commands.md)). Folders are read first, then packages in the order of the prefixes.
 - The same file reached twice (nested roots, a link into its own root) defines its entries twice: `registry.defined-twice`, with a note that both paths are one file and the fix `give roots that do not overlap, or remove the link`.
 - A root that does not exist or is not a folder is `registry.root-not-found`, an error of the whole reading.
 - A file whose `schema` is missing or not the integer 2 reports that error only: the rest of the file is not read.

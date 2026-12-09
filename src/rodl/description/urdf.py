@@ -4,7 +4,7 @@ Every link and every frame is a `<link>`, in the order of the robot; then each j
 author's, or a fixed one RODL adds. A shape is `<link>_<shape>_visual` or `_collision`, its material
 `<link>_<shape>`. Numbers are written in their shortest exact form, with a point or an exponent. What URDF ignores for
 the type of a joint is not written (`check_component` warns of it). A mesh is written by the function the caller
-gives: the bundle places meshes (M6).
+gives: the bundle places meshes.
 """
 from __future__ import annotations
 

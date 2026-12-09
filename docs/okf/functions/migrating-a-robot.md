@@ -4,7 +4,7 @@ title: "Migrating a robot"
 description: "A coding agent turns a vendor's URDF or xacro, its ros2_control files and controllers into RODL files, with two skills and two scripts; the first standard descriptions, written this way, are a ROS package."
 tags: [migration, skills, descriptions, ros]
 status: draft
-code_state: cf7435e
+code_state: d46e325
 code: [.agents/skills/migrate-robot/SKILL.md, .agents/skills/migrate-robot/scripts/compare_urdf.py, .agents/skills/migrate-robot/scripts/urdf_to_rodl.py, .agents/skills/review-migration/SKILL.md, ros/rodl_descriptions/CMakeLists.txt, ros/rodl_descriptions/package.xml, ros/rodl_descriptions/registry/ur5e.rodl.yaml, ros/rodl_descriptions/registry/robotiq.rodl.yaml, ros/rodl_descriptions/registry/realsense.rodl.yaml, ros/rodl_descriptions/.gitignore, ros/rodl_descriptions/migrations/]
 tests: [tests/unit/test_migration_tools.py, tests/unit/test_packaging.py, tests/unit/test_agents.py]
 ---

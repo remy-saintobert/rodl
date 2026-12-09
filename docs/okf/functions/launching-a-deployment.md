@@ -4,7 +4,7 @@ title: "Launching a deployment"
 description: "Start an installed RODL deployment with the platform's driver and simulator choices."
 tags: [launcher, ros, gazebo]
 status: draft
-code_state: 83aa2a9
+code_state: d46e325
 code: [ros/rodl_launch/rodl_launch/plan.py, ros/rodl_launch/launch/deploy.launch.py, ros/rodl_launch/package.xml, ros/rodl_launch/setup.py, scripts/test-gazebo.sh, src/rodl/execution/sdf.py]
 tests: [tests/launcher/test_plan.py, tests/integration/launch-gazebo.sh, tests/integration/shared_world.py, tests/integration/verify_robot.py, tests/integration/verify_rover.py]
 ---

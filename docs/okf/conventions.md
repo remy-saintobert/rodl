@@ -15,11 +15,11 @@ This bundle follows [OKF v0.2](https://github.com/GoogleCloudPlatform/knowledge-
 |---|---|---|
 | `docs/spec/` | The format and the bundle as they must be, normative, with requirement IDs | permanent, changed with the user before the code |
 | `docs/okf/` | What is true: delivered features, implementation, decisions, constraints | permanent, updated with the code |
-| `docs/guide/` | The guide for users and agents: concepts, documents, recipes, on the examples (created with its first page) | permanent, updated with the format |
-| `docs/roadmap.md` | What is still to build: stages, the spec sections and requirement IDs they deliver, open questions | until each feature is delivered |
+| `docs/guide/` | The guide for users and agents: concepts, documents, recipes, on the examples | permanent, updated with the format |
+| `docs/roadmap.md` | What is still to build: features, the spec sections and requirement IDs they deliver, open questions | until each feature is delivered |
 | `docs/work/<name>/` | One development in progress: plan, journal, resume point, last review | deleted at merge |
 
-A feature moves from the roadmap to a work folder when development starts, and into the bundle when it is merged. The spec says what must be true; a function page says what is delivered of it, cites the requirement IDs and links to the rules rather than repeating them. The work folders of completed developments stay in the Git history. The OKF log records the completed stages.
+A feature moves from the roadmap to a work folder when development starts, and into the bundle when it is merged. The spec says what must be true; a function page says what is delivered of it, cites the requirement IDs and links to the rules rather than repeating them. The work folder of a development is deleted once it is merged. The OKF log records the releases.
 
 # Where a piece of information goes
 

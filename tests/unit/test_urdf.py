@@ -188,7 +188,7 @@ def test_mimic_dynamics_sphere_and_axis_by_default(tmp_path):
 
 
 def test_a_mesh_is_written_by_the_caller(tmp_path):
-    """The bundle places meshes (M6): the caller is given the file as written, with where it was written."""
+    """The bundle places meshes: the caller is given the file as written, with where it was written."""
     given = []
 
     def mesh(file):

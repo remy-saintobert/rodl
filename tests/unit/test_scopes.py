@@ -228,7 +228,7 @@ drivers:
 
 
 def test_a_file_is_given_where_it_is_written(tmp_path):
-    """REF-3: the bundle places the file (M6); here the caller gives its text, from the place that wrote it."""
+    """REF-3: the bundle places the file; here the caller gives its text, from the place that wrote it."""
     seen = []
 
     def file(place, path):

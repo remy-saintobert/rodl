@@ -19,7 +19,7 @@ Before the implementation, the drafts were tried by a throwaway generator and la
 
 # Requirement IDs
 
-The first stage that delivers part of a section (`docs/roadmap.md`) numbers that section whole, at its form step (a section is a § of a document: the bundle contract, one prefix, is numbered § by §, in its order), in the text, as `**FMT-3**`; the roadmap says which stage delivers each ID. An ID is never reused nor changed in meaning.
+The first development that delivers part of a section (`docs/roadmap.md`) numbers that section whole, at its form step (a section is a § of a document: the bundle contract, one prefix, is numbered § by §, in its order), in the text, as `**FMT-3**`; the function pages of `docs/okf/` cite the IDs delivered. An ID is never reused nor changed in meaning.
 
 | Prefix | Section |
 | :--- | :--- |

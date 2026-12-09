@@ -5,7 +5,7 @@ description: "What ${...} becomes: expressions with their types, references thro
 tags: [values, expressions, references, parameters, diagnostics]
 status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-12-02T12:00:00Z }
-code_state: 3ac5233
+code_state: d46e325
 code:
   - src/rodl/values/__init__.py
   - src/rodl/values/expressions.py
@@ -24,7 +24,7 @@ tests:
   - tests/unit/test_registry_index.py
 ---
 
-For the stages that resolve a robot (M3 on): the mechanism of [section 5 of the source format](../../spec/1-source-format.md), as a library. Which fields take `${...}`, which words mean what and which names an expression reads are given by the caller: each stage applies them to its sections ([roadmap](../../roadmap.md), "REF by stage").
+For what resolves a robot ([description](describing-a-robot.md), [execution](executing-a-deployment.md), [simulation](simulating-a-deployment.md)): the mechanism of [section 5 of the source format](../../spec/1-source-format.md), as a library. Which fields take `${...}`, which words mean what and which names an expression reads are given by the caller: each applies them to its sections.
 
 # What it does
 
@@ -52,6 +52,6 @@ diagnostics = [diagnostic(e, source, ["components", "arm@1.0.0", "parameters"]) 
 
 # Limits
 
-- No field is known here: which fields are free content or number fields, which words are allowed where and what they mean come with each stage (M3 to M6).
-- Who changes a parameter (`extends`, mounts, instances, profiles) and an unknown parameter are M3 and M4; they call `change`.
+- No field is known here: which fields are free content or number fields, which words are allowed where and what they mean are given by each caller.
+- Who changes a parameter (`extends`, mounts, instances, profiles) and an unknown parameter are for the [description](describing-a-robot.md) and the [execution](executing-a-deployment.md); they call `change`.
 - An error is located at its YAML value, not at a column inside the text.

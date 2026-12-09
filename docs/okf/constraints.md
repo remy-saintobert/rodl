@@ -7,7 +7,7 @@ status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-11-26T12:00:00Z }
 ---
 
-Constraints that hold for every stage. Priorities: **Must**, **Should**, **Could**. IDs are stable and cited in the code. A launcher for the platform is the separate ROS package of PKG-2.
+Constraints that hold for every feature. Priorities: **Must**, **Should**, **Could**. IDs are stable and cited in the code. A launcher for the platform is the separate ROS package of PKG-2.
 
 # Non-functional
 
@@ -17,7 +17,7 @@ Constraints that hold for every stage. Priorities: **Must**, **Should**, **Could
 | NFR-2 | Supports ROS 2 Humble (Ubuntu 22.04, Python 3.10) and Jazzy (Ubuntu 24.04, Python 3.12); without ROS, Python 3.10 and later. | Must |
 | NFR-3 | Few runtime dependencies, each justified. | Should |
 | NFR-4 | Apache-2.0 licence. | Must |
-| NFR-5 | Each stage ships with documentation and a runnable example. | Must |
+| NFR-5 | Each feature ships with documentation and a runnable example. | Must |
 
 # Diagnostics
 
@@ -27,7 +27,7 @@ Rules of the tool, not of the format.
 | :--- | :--- | :--- |
 | DIA-1 | A diagnostic has a severity, a code, a message, a location, the other locations of the same problem (`also`), notes, a fix, and what it concerns (the whole reading, or entries). | Must |
 | DIA-2 | Text for a person in the style of compilers (code, location, the source line, `also` locations, notes, `help:`); JSON for tools and agents, `{"format": 1, "diagnostics": [...]}`, absolute paths, `null` for absent fields. | Must |
-| DIA-3 | Nothing is lost silently: what the generator does not use is reported. From M3. | Must |
+| DIA-3 | Nothing is lost silently: what the generator does not use is reported. | Must |
 | DIA-4 | Every code is in one catalogue, with one severity, and keeps its meaning; emitting a code outside it is a bug. | Must |
 
 # Packaging and dependencies

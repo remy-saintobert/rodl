@@ -25,7 +25,7 @@ status: draft
   sensor topics according to the sensor type. RGB-D and segmentation sensors
   publish camera information below their topic. Logical cameras do not publish
   camera information. Compare names in the default transport namespace. Gazebo assigns implicit topics at launch, which
-  M7 verifies.
+  the launcher verifies.
 - Keep the SDF, URDF and driver metadata in the same deployment result.
   The bundle stage supplies the paths and installs the files.
 - Use the optional SDFormat 14 Python binding. Jazzy supplies it through the

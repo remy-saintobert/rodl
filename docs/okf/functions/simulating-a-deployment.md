@@ -4,7 +4,7 @@ title: "Simulating a deployment"
 description: "RODL writes the Gazebo SDF model and simulation requirements of a deployment, with optional SDFormat validation."
 tags: [gazebo, sdf, simulator, deployment]
 status: draft
-code_state: 79043cc
+code_state: d46e325
 code:
   - src/rodl/description/assemblies.py
   - src/rodl/description/checks.py

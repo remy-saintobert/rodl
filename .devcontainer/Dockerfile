@@ -23,7 +23,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # In ROS images, xacro, ruamel.yaml and colcon come from the apt repositories,
 # as they would on a robot; ament_index_python is already part of ros-core.
 # check_urdf (liburdfdom-tools) checks the generated URDF in integration tests;
-# python3-jsonschema will validate documents against the JSON Schema of the format (M8).
+# python3-jsonschema validates the examples against the JSON Schemas of the format in the tests.
 # A C/C++ compiler and rosdep build other ROS packages, such as those in
 # .vendor/: rosdep installs their dependencies in the container.
 RUN apt-get update \

@@ -2,7 +2,7 @@
 
 `robot.urdf`, the description of the instance with the `ros2_control` of the deployment; `robot.sdf` when a
 simulator is chosen; `drivers.yaml`, what to start; `drivers/<mount path>.yaml`, the parameters of each driver
-that has some; `controllers.yaml` when there is something for it. The bundle places the deployment folder (M6).
+that has some; `controllers.yaml` when there is something for it. The bundle places the deployment folder.
 Every YAML text is final and quoted, and the same run gives the same bytes.
 """
 from __future__ import annotations

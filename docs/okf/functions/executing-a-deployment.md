@@ -5,7 +5,7 @@ description: "A deployment resolved from its profile chain into the drivers and 
 tags: [execution, drivers, profiles, deployments, ros2_control, yaml, diagnostics]
 status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-12-02T23:00:00Z }
-code_state: 98c57a0
+code_state: d46e325
 code:
   - src/rodl/execution/__init__.py
   - src/rodl/execution/fields.py
@@ -58,5 +58,5 @@ Checked byte for byte against `examples/bundle/deployments/cell_07_real` and `ce
 # Limits
 
 - `${file:}` goes through the caller's function; [bundle generation](generating-a-bundle.md) resolves these paths and reports missing resources.
-- PRF-9, FMT-27 and PRF-1 (a set or a profile against every version of its range) and PRF-11 come with `check` and the tools (M8).
+- PRF-9, FMT-27 and PRF-1 (a set or a profile against every version of its range) and PRF-11 are delivered by the [commands](using-the-commands.md) (`check`, `profiles`).
 - DRV-11 says what the format does not have (a section for sensors): it has no test of its own.

@@ -4,7 +4,7 @@ title: "Generating a ROS bundle"
 description: "Generate a deterministic ROS description package from a registry or a selection."
 tags: [bundle, generation, ros]
 status: draft
-code_state: a0f1952
+code_state: d46e325
 code: [src/rodl/bundle/__init__.py, src/rodl/bundle/assets.py, src/rodl/bundle/package.py, src/rodl/packages.py, src/rodl/registry/index.py, src/rodl/registry/documents.py, src/rodl/description/components.py, src/rodl/description/assemblies.py, src/rodl/execution/profiles.py, src/rodl/execution/files.py]
 tests: [tests/unit/test_bundle.py]
 ---

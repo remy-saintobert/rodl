@@ -9,7 +9,7 @@ generated: { by: claude-code/opus-5-5, at: 2026-11-27T12:00:00Z }
 
 # Decision
 
-User, 2026-11-27 (M1, FMT-2).
+User, 2026-11-27 (FMT-2).
 
 - A plain scalar is null, a boolean, an integer or a float only as the YAML 1.2.2 core schema writes them (section 10.3.2); everything else is a text: `2026-11-26`, `1_000`, `0b101`.
 - rodl gives ruamel a resolver of its own. It must accept ruamel's `version` and `loader` arguments and give `processing_version`.

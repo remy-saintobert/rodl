@@ -103,7 +103,7 @@ Five places, five roles (details in `docs/okf/conventions.md`):
 
 - `docs/spec/`: the specification of the format and of the bundle, normative, with requirement IDs. What the code must do; changed with the user, before the code.
 - `docs/okf/`: OKF bundle of what is true: delivered features, implementation, decisions, constraints. Updated in the same branch as the code.
-- `docs/guide/` (later): guide to the format for users and agents, on `examples/`.
+- `docs/guide/`: guide to the format for users and agents, on `examples/`.
 - `docs/roadmap.md`: features still to build, by stage, with the spec sections and requirement IDs they deliver, and open questions.
 - `docs/work/<name>/`: plan, journal and resume point of one development in progress. Deleted at merge, after what lasts has joined the bundle.
 

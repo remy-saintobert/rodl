@@ -5,7 +5,7 @@ description: "The *.rodl.yaml below folders given and below the ROS packages reg
 tags: [registry, diagnostics, yaml, ros]
 status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-12-01T12:00:00Z }
-code_state: a0f1952
+code_state: d46e325
 code:
   - src/rodl/registry/__init__.py
   - src/rodl/registry/index.py
@@ -29,7 +29,7 @@ tests:
   - tests/unit/test_diagnostic_codes_doc.py
 ---
 
-For a library caller (the commands come at M8): read a registry where its files are and get its entries as written, or the diagnostics that say what is wrong and where. The contents of entries are not checked: each section at its stage ([roadmap](../../roadmap.md)).
+For a library caller and the [commands](using-the-commands.md): read a registry where its files are and get its entries as written, or the diagnostics that say what is wrong and where. The contents of entries are not checked here: the [description](describing-a-robot.md) and the [execution](executing-a-deployment.md) check them.
 
 # What it does
 
@@ -45,9 +45,9 @@ Rules of [the source format, section 2](../../spec/1-source-format.md); decision
 - **No ROS** (FMT-9): an index without prefix gives the warning `registry.no-ros-environment`; the folders are read.
 - **Scope** (FMT-26): `errors(entries)` gives the errors of the whole reading and those of the entries asked (generation); `errors()` all (`check`). Warnings are never errors.
 - **Diagnostics** ([DIA-1, DIA-2, DIA-4](../constraints.md#diagnostics)): every code in the [catalogue](../reference/diagnostic-codes.md); text for a person, JSON for tools.
-- **Ranges** (FMT-24): `Range.parse` and `fits` read `^` and `~` as npm does; nothing checks them in a registry before M4.
+- **Ranges** (FMT-24): `Range.parse` and `fits` read `^` and `~` as npm does; the [execution](executing-a-deployment.md) and `check` apply them.
 
-Pinned by tests, not by a rule: `PackageIndex.find` and `resolve` (`package.no-environment`, `package.not-found`), for what reads `package://` URIs later; `display_path` (a path under `<prefix>/share/<package>`, for an ament prefix read, shown from the package); `${...}` read as a text; the order of `Version`.
+Pinned by tests, not by a rule: `PackageIndex.find` and `resolve` (`package.no-environment`, `package.not-found`), for what reads `package://` URIs (FMT-28); `display_path` (a path under `<prefix>/share/<package>`, for an ament prefix read, shown from the package); `${...}` read as a text; the order of `Version`.
 
 # How to use it
 
@@ -68,5 +68,5 @@ print(render_json(registry.diagnostics))
 # Limits
 
 - The contents of entries are not checked, nor what an entry references.
-- No command line before M8; whether it reads the ament index by default is open.
+- `read` reads the ament index only when given one; the commands give it with `--ament`.
 - A permission refused is tested only when the tests do not run as root.

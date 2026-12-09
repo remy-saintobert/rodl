@@ -1,7 +1,7 @@
 ---
 type: "Reference"
 title: "Roadmap"
-description: "What is still to build, by stage: the spec sections each delivers, open questions."
+description: "What is still to build: planned features and open questions."
 tags: [roadmap]
 status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-11-26T12:00:00Z }
@@ -17,9 +17,9 @@ What is delivered is described in the [functions](okf/functions/index.md) of the
 - **One URDF comparison** (user, 2026-12-09). `tests/integration/compare_vendor_urdf.py`, the geometry comparison of the vendor cell (`tests/integration/compare-vendor.sh`), keeps its own forward kinematics; replace it by the skill's `compare_urdf.py`.
 - **The launcher checks the systems of the world** (user, 2026-12-04). A sensor of the model whose Gazebo system the platform's world does not load publishes nothing, and no error says so (bundle contract, section 4): a camera, depth camera or lidar without `Sensors`, an IMU without `Imu`, a contact sensor without `Contact`, a force-torque sensor without `ForceTorque`. The launcher stops planning with an error that names the sensor and the missing system; it adds nothing to the world, which stays the platform's. Spec first: section 4 of the bundle contract and a requirement of the launcher.
 
-# Left from the review of M1
+# Left from a review
 
-Questions found by `/tdd-review` of M1 (2026-12-01); its other findings were fixed at step 0 of M2.
+A question found by the review of reading a registry (2026-12-01); its other findings were fixed.
 
 - Question: a `rodl` marker in a prefix whose `packages` index lacks the package is read as a package, and a later prefix having both reads it twice. Whether such a marker counts.
 

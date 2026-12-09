@@ -12,7 +12,7 @@ generated: { by: claude-code/opus-5-5, at: 2026-11-26T12:00:00Z }
 User, 2026-11-26. `docs/spec/` is a fifth place of documentation, beside `docs/okf/`, the guide, the roadmap and the work folders ([conventions](../conventions.md)).
 
 - It holds the source format, the bundle contract and the MuJoCo proposal, as they must be.
-- Its rules get requirement IDs when the first stage delivering part of their section starts, the section whole ([numbered whole](ids-by-section.md), replacing "when the stage that delivers them starts"); the roadmap stages cite them, function pages say what is delivered and link to the rules.
+- Its rules get requirement IDs when the first development delivering part of their section starts, the section whole ([numbered whole](ids-by-section.md)); roadmap entries cite them, function pages say what is delivered and link to the rules.
 - It changes before the code, with the user; a change found while implementing stops the step until the spec is changed.
 
 # Why

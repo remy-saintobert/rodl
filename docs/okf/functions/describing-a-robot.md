@@ -5,7 +5,7 @@ description: "An instance resolved from its registry into one tree of links, fra
 tags: [description, components, assemblies, instances, urdf, diagnostics]
 status: draft
 generated: { by: claude-code/opus-5-5, at: 2026-12-02T18:00:00Z }
-code_state: 142755a
+code_state: d46e325
 code:
   - src/rodl/description/__init__.py
   - src/rodl/description/nodes.py
@@ -29,7 +29,7 @@ tests:
   - tests/unit/test_urdf.py
 ---
 
-For the stages that run a robot (M4 to M6) and, at M8, the command: the description of [sections 3, 7, 8, 9 and 12 of the source format](../../spec/1-source-format.md), as a library over a [registry](reading-a-registry.md) read, with [values](computing-values.md) for every `${...}`. Execution is [executing a deployment](executing-a-deployment.md) (M4); Gazebo models are made by [simulating a deployment](simulating-a-deployment.md) (M5).
+For what runs a robot and for the [commands](using-the-commands.md): the description of [sections 3, 7, 8, 9 and 12 of the source format](../../spec/1-source-format.md), as a library over a [registry](reading-a-registry.md) read, with [values](computing-values.md) for every `${...}`. Execution is [executing a deployment](executing-a-deployment.md); Gazebo models are made by [simulating a deployment](simulating-a-deployment.md).
 
 # What it does
 
@@ -56,8 +56,8 @@ text = urdf(r, lambda file: file.value)   # file: the value with its place
 
 # Limits
 
-- Component simulation is merged in the description. [Simulating a deployment](simulating-a-deployment.md) replaces it by writer and applies it to the SDF. The caller supplies the generated mesh path (CMP-9, M6).
-- ASM-15 and the views of RES-1 come with the commands (M8).
+- Component simulation is merged in the description. [Simulating a deployment](simulating-a-deployment.md) replaces it by writer and applies it to the SDF. The caller supplies the generated mesh path (CMP-9); the [bundle](generating-a-bundle.md) places it.
+- ASM-15 and the views of RES-1 are delivered by the [commands](using-the-commands.md) (`check`, `show`, `diff`).
 - No placement while a component has an error: an error in one part hides the errors of placement until it is fixed.
 
 The [vendor geometry comparison](../../../tests/integration/compare-vendor.sh) checks a nominal generated UR5e cell against its vendor xacro with the description packages from the Jazzy Gazebo image. The 37 common links have identical poses in the comparison. The vendor xacro adds the empty root `world`.
